@@ -1,0 +1,3395 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta name="generator" content="AyeLog">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="One personal log for your projects, plans and decisions.">
+  <title>AyeLog · Captain’s log</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #fbf8ef;
+      --panel: #fffdf7;
+      --ink: #282824;
+      --soft: #524b40;
+      --accent: #983d2b;
+      --accent-hover: #76301f;
+      --clay: #ead7c9;
+      --chalk: #f5f0e5;
+      --chalkboard: #2b2c2b;
+      --pine: #284e3f;
+      --pine-ink: #1b4335;
+      --line: #777269;
+      --hairline: #cfc7b8;
+      --ochre: #f3ce8c;
+      --nav-height: 4.25rem;
+      --display: Georgia, 'Times New Roman', serif;
+      --sans: 'Segoe UI', system-ui, sans-serif;
+      --mono: ui-monospace, Consolas, 'Cascadia Mono', monospace;
+      --poster-shadow: 4px 5px 0 rgb(40 40 36 / .18);
+      --card-shadow: 2px 3px 0 rgb(40 40 36 / .14);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-padding-top: calc(var(--nav-height) + 1rem); }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 400 1rem/1.56 var(--sans);
+      overflow-wrap: anywhere;
+    }
+
+    .wrap { width: min(1240px, calc(100% - clamp(28px, 6vw, 96px))); margin-inline: auto; }
+    a, summary { color: var(--accent); text-underline-offset: .2em; }
+    button, summary { cursor: pointer; }
+    a:hover, summary:hover { color: var(--accent-hover); text-decoration: underline; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+    .sr, .skip:not(:focus) { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+    .skip:focus {
+      position: fixed; top: .5rem; left: .5rem; padding: .75rem 1rem;
+      background: var(--paper); color: var(--ink); border: 2px solid var(--ink); z-index: 20; font-weight: 700;
+    }
+
+    h1, h2, h3, p { margin: 0; }
+    h1, h2 {
+      font-family: var(--display);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: -.012em;
+      line-height: .94;
+      text-wrap: balance;
+    }
+    h2 { font-size: clamp(1.85rem, 3.1vw, 2.65rem); }
+    h3 { font-size: 1.12rem; line-height: 1.32; letter-spacing: -.01em; }
+    p + p, blockquote + p { margin-top: .8rem; }
+    svg { display: block; }
+    .find svg, .stream svg {
+      width: 1.2rem; height: 1.2rem; stroke: currentColor; stroke-width: 1.9;
+      stroke-linecap: round; stroke-linejoin: round; fill: none;
+    }
+
+    /* Navigation */
+    .section-nav {
+      position: sticky; top: 0; z-index: 5;
+      background:
+        linear-gradient(rgb(251 248 239 / .92), rgb(251 248 239 / .92)),
+        #eae4d7 none center 20% / cover;
+      border-bottom: 2px solid var(--ink);
+    }
+    .bar, nav, nav a, .brand, .find, .section-heading, .entry-heading, .item-tools, .meta, .editor-actions, .offline-tools {
+      display: flex; align-items: center;
+    }
+    .bar { justify-content: space-between; gap: .85rem; min-height: 4rem; padding-block: .35rem; }
+    .brand {
+      gap: .65rem; text-decoration: none; color: var(--ink); flex: 0 0 auto; min-height: 2.75rem;
+    }
+    .brand:hover { text-decoration: none; color: var(--accent); }
+    .brand-stencil { width: 88px; height: auto; display: block; }
+    .brand-tag {
+      font: 700 .75rem/1 var(--mono); text-transform: uppercase; letter-spacing: .06em;
+      padding: .28rem .45rem; border: 1px solid var(--ink); background: var(--clay); color: var(--ink);
+    }
+
+    nav { gap: clamp(.45rem, 1.5vw, 1.45rem); font-size: .92rem; font-weight: 700; }
+    nav a {
+      min-height: 2.75rem; padding: 0 .25rem; position: relative; text-decoration: none; color: var(--ink);
+      white-space: nowrap; overflow-wrap: normal;
+    }
+    .brand-tag { white-space: nowrap; overflow-wrap: normal; }
+    nav a:hover { color: var(--accent); text-decoration: none; }
+    nav a[aria-current] { color: var(--accent); }
+    nav a[aria-current]:after {
+      content: ""; position: absolute; inset: auto 0 0; height: 3px; background: var(--accent);
+    }
+
+    .find {
+      gap: .45rem; min-height: 2.75rem; padding: 0 .85rem;
+      border: 1.5px solid var(--ink); background: var(--ink); color: var(--paper);
+      font-weight: 700; font-size: .88rem; text-decoration: none; border-radius: 2px; flex: 0 0 auto;
+    }
+    .find:hover { background: var(--accent); border-color: var(--accent); color: var(--paper); text-decoration: none; }
+    .find kbd {
+      font: 700 .75rem/1 var(--mono); padding: .15rem .35rem;
+      border: 1px solid rgb(251 248 239 / .45); border-radius: 2px;
+    }
+
+    /* Masthead */
+    header {
+      background:
+        linear-gradient(100deg, rgb(251 248 239 / .92) 0 46%, rgb(251 248 239 / .48) 100%),
+        #eae4d7 none center 34% / cover;
+      border-bottom: 2px solid var(--ink);
+      color: var(--ink);
+    }
+    .intro {
+      padding: clamp(1rem, 2.2vw, 1.65rem) 0;
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem 2rem; flex-wrap: wrap;
+    }
+    .hero-eyebrow {
+      font: 700 .78rem/1.3 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--soft);
+      margin-bottom: .35rem;
+    }
+    h1 { font-size: clamp(2.4rem, 5vw, 4.35rem); line-height: .88; letter-spacing: -.015em; }
+    h1 .hero-accent { color: var(--accent); font-style: normal; }
+    .range {
+      margin-top: .5rem; font: 700 .84rem/1.4 var(--mono); text-transform: uppercase;
+      letter-spacing: .04em; color: var(--ink);
+    }
+    .ledger-pill {
+      background: var(--panel); border: 1px solid var(--ink); box-shadow: var(--card-shadow);
+      padding: .55rem .85rem; min-height: 2.75rem; display: inline-flex; align-items: center; gap: .4rem;
+      font: 700 .8rem/1.2 var(--mono); text-transform: uppercase; letter-spacing: .04em; color: var(--ink);
+    }
+    .hero-jump {
+      display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem;
+      padding: .55rem 1rem; background: var(--accent); color: var(--paper);
+      border: 1px solid var(--ink); box-shadow: var(--card-shadow);
+      font-weight: 700; font-size: .92rem; text-decoration: none; border-radius: 2px;
+    }
+    .hero-jump:hover { background: var(--accent-hover); color: var(--paper); text-decoration: none; }
+
+    /* Wall Bands */
+    .wall-band { padding: clamp(1.75rem, 3.4vw, 2.75rem) 0; border-bottom: 2px solid var(--ink); }
+    .band-brick-light {
+      background:
+        linear-gradient(rgb(251 248 239 / .93), rgb(251 248 239 / .93)),
+        #e9e3d8 none right 50% / 920px auto repeat;
+    }
+    .band-green-tile {
+      background:
+        linear-gradient(rgb(218 239 224 / .84), rgb(218 239 224 / .84)),
+        #b9d7c5 none center / 860px auto repeat;
+    }
+    .band-terracotta {
+      background:
+        linear-gradient(100deg, rgb(255 224 208 / .84) 0 55%, rgb(255 224 208 / .72) 100%),
+        #e9a58e none center / 860px auto repeat;
+    }
+    .band-stucco {
+      background:
+        linear-gradient(90deg, rgb(202 230 246 / .88), rgb(172 212 237 / .80)),
+        #c8e2ed none left 40% / cover no-repeat;
+    }
+
+    .section-heading { flex-wrap: wrap; gap: .45rem .9rem; margin-bottom: 1.1rem; }
+    .status-date, .total, .result-count, #source-count {
+      font: 700 .84rem/1.3 var(--mono); color: var(--soft); text-transform: uppercase; letter-spacing: .03em;
+    }
+    .total:not(:empty) {
+      background: var(--ink); color: var(--paper); border-radius: 2px;
+      padding: .15rem .5rem; min-width: 1.7rem; text-align: center;
+    }
+
+    /* Executive Command Wall */
+    .executive {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      grid-template-areas: "brief agenda" "decisions recent";
+      align-items: start;
+      gap: 1.5rem 2.2rem;
+    }
+    .brief-intro {
+      grid-area: brief; position: relative;
+      background: var(--panel); border: 1px solid var(--ink); box-shadow: var(--poster-shadow);
+      padding: clamp(1.1rem, 2.2vw, 1.6rem);
+    }
+    .brief-intro::before {
+      content: ""; position: absolute; width: 112px; height: 22px; top: 0; left: 50%;
+      transform: translate(-50%, -54%) rotate(-2deg);
+      background: repeating-linear-gradient(0deg, #ceba90eb 0 1px, #dbcbaaf2 1px 3px);
+      clip-path: polygon(1% 1%, 97% 0, 100% 28%, 97% 51%, 100% 71%, 97% 98%, 0 100%, 3% 77%, 0 60%, 3% 35%, 0 20%);
+      pointer-events: none;
+    }
+    .brief-intro .section-heading { padding-right: 4.5rem; }
+    .overview #position-summary { position: static; }
+    .overview .entry-heading:has(.sr) { position: absolute; right: 1rem; top: 1rem; }
+    .brief-intro:has(#brief-preview:not(:empty)) .brief-copy > p:first-child:not(:only-child) { display: none; }
+    #brief-preview { font: 600 1.24rem/1.42 var(--sans); color: var(--ink); text-wrap: pretty; }
+    #brief-more { margin: .45rem 0 .2rem; }
+    #brief-more .brief-copy { padding: .45rem 0 .65rem; max-width: 66ch; }
+    .overview .brief-copy { font-size: 1rem; line-height: 1.58; text-wrap: pretty; }
+    #stream-links { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .95rem; }
+    #stream-links a {
+      min-height: 2.75rem; padding: .45rem .8rem; font: 700 .88rem/1.2 var(--sans);
+      display: inline-flex; align-items: center; gap: .4rem; text-decoration: none;
+      background: var(--clay); color: var(--ink); border: 1px solid var(--ink); border-radius: 2px;
+    }
+    #stream-links a:after { content: "↓"; font-family: var(--mono); }
+    #stream-links a:hover { background: var(--ink); color: var(--paper); text-decoration: none; }
+
+    .executive #decisions {
+      grid-area: decisions; background: var(--panel); border: 1px solid var(--ink);
+      box-shadow: var(--poster-shadow); padding: clamp(1rem, 2vw, 1.45rem);
+    }
+    #choices article { border-top: 1px solid var(--hairline); }
+    #choices article:first-child { border-top: 1px solid var(--ink); }
+    .decision-body > summary {
+      width: 100%; min-height: 3.4rem; padding: .7rem .25rem .7rem 0; gap: .85rem; color: var(--ink);
+      justify-content: space-between;
+    }
+    .decision-body > summary::before { display: none; }
+    .decision-body > summary::after {
+      content: "+"; display: grid; place-items: center; flex: none; align-self: center; width: 2rem; height: 2rem;
+      border: 1px solid var(--ink); background: var(--paper); font: 700 1.2rem/1 var(--mono); color: var(--ink);
+    }
+    .decision-body[open] > summary::after { content: "−"; background: var(--ink); color: var(--paper); }
+    .decision-note { padding: .2rem .25rem .9rem 0; max-width: 66ch; }
+    .decision-note .item-tools { margin-top: .75rem; }
+    .decision-note .edit-entry { margin-top: .35rem; }
+
+    .agenda-panel { grid-area: agenda; }
+    .recent-panel { grid-area: recent; }
+    .digest-panel {
+      padding: 1.1rem 1.3rem .5rem; border: 1px solid var(--ink); background: var(--panel);
+      box-shadow: var(--poster-shadow); border-radius: 2px;
+    }
+    .side-head { display: flex; justify-content: space-between; align-items: center; gap: .5rem; flex-wrap: wrap; margin-bottom: .35rem; }
+    .side-head h2 { font-size: clamp(1.55rem, 2.2vw, 1.95rem); }
+    .side-head a, #pending { display: inline-flex; align-items: center; min-height: 2.75rem; font: 700 .88rem/1.2 var(--sans); text-decoration: none; }
+    .side-head a:hover { text-decoration: underline; }
+    #pending {
+      color: #fff; background: var(--accent); padding: .35rem .7rem; border: 1px solid var(--ink);
+      margin-bottom: .45rem; border-radius: 2px;
+    }
+    .digest a {
+      display: block; font-size: .98rem; line-height: 1.36; color: var(--ink); text-decoration: none;
+      font-weight: 700; padding: .7rem 0; border-top: 1px solid var(--hairline);
+    }
+    .digest a:first-child { border-top: 1.5px solid var(--ink); }
+    .digest a > span {
+      display: flex; align-items: center; flex-wrap: wrap; gap: .45rem .65rem;
+      font: 700 .8rem/1.2 var(--mono); text-transform: uppercase; color: var(--soft); margin-bottom: .28rem;
+    }
+    .digest a:hover { color: var(--accent); text-decoration: underline; }
+
+    /* Workstreams Band (Full-Width Grid) */
+    .streams { width: 100%; }
+    .stream-list {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1rem;
+      align-items: start;
+    }
+    .stream-list article {
+      border: 1px solid var(--ink); background: var(--panel); box-shadow: var(--card-shadow);
+      position: relative;
+    }
+    .stream-list .workstream-brief .brief-item {
+      border: 0; border-top: 1px solid var(--hairline); background: transparent; box-shadow: none;
+      padding-top: .75rem; margin-top: .65rem;
+    }
+    .stream-list .workstream-brief .entry-heading { margin-bottom: .35rem; }
+    .stream-list .workstream-brief .entry-title { font-size: .95rem; font-family: var(--sans); font-weight: 700; }
+    .stream-list > article > .edit-entry { position: absolute; right: .55rem; top: .45rem; }
+    .stream-list .workstream-brief .edit-entry { position: static; flex: none; }
+    .stream { padding: 0 1rem; }
+    .stream[open] { padding-bottom: .95rem; }
+    .stream > summary {
+      width: 100%; min-height: 3.6rem; font-size: 1.05rem; gap: .65rem; color: var(--ink);
+    }
+    .stream-list > article > .edit-entry ~ .stream > summary { width: calc(100% - 4.4rem); }
+    .workstream-heading { display: grid; gap: .12rem; min-width: 0; text-align: left; }
+    .workstream-name { font-weight: 700; line-height: 1.25; }
+    .workstream-meta { font: 600 .78rem/1.25 var(--mono); color: var(--soft); }
+    .workstream-desc { margin: 0 0 .55rem; font-size: .92rem; color: var(--soft); line-height: 1.45; }
+    .workstream-recent {
+      border-top: 1px solid var(--hairline); padding-top: .65rem; margin-top: .5rem;
+    }
+    .workstream-subhead {
+      margin: 0 0 .35rem; font: 700 .76rem/1.2 var(--mono); text-transform: uppercase;
+      letter-spacing: .04em; color: var(--soft);
+    }
+    .workstream-recent ul {
+      margin: 0; padding-left: 1.1rem; display: grid; gap: .32rem; font-size: .9rem;
+    }
+    .workstream-recent a { color: var(--ink); font-weight: 600; text-underline-offset: 2px; }
+    .workstream-recent a:hover { color: var(--accent); }
+    .workstream-empty { margin: .4rem 0 0; font-size: .9rem; color: var(--soft); }
+    .workstream-actions { margin-top: .8rem; display: flex; flex-wrap: wrap; gap: .5rem; }
+    .filter-workstream {
+      min-height: 2.4rem; padding: .35rem .75rem; border: 1px solid var(--ink);
+      background: var(--clay); color: var(--ink); font: 700 .86rem/1.2 var(--sans);
+      border-radius: 2px; cursor: pointer;
+    }
+    .filter-workstream:hover { background: var(--ink); color: var(--paper); }
+    .filter-workstream:focus-visible { outline: 2.5px solid var(--accent); outline-offset: 2px; }
+    .stream[open] > summary { border-bottom: 1px solid var(--hairline); margin-bottom: .75rem; }
+    .stream > summary:focus-visible,
+    .decision-body > summary:focus-visible,
+    .journal > summary:focus-visible {
+      outline: 2.5px solid var(--accent); outline-offset: -3px;
+    }
+    .stream svg { width: 1.35rem; height: 1.35rem; flex: none; color: var(--pine); }
+    .stream > summary:before { order: 1; margin-left: auto; }
+    .stream-tools { display: flex; flex-wrap: wrap; gap: .6rem .85rem; align-items: center; margin-top: 1rem; }
+    .stream-tools a, #manage-workstreams {
+      box-shadow: 2px 3px 0 rgb(40 40 36 / .2);
+    }
+    .stream-tools a {
+      display: inline-flex; align-items: center; min-height: 2.75rem; padding: .45rem .9rem;
+      border: 1px solid var(--ink); background: var(--panel); color: var(--ink);
+      font-weight: 700; font-size: .92rem; text-decoration: none; border-radius: 2px;
+    }
+    .stream-tools a:hover { background: var(--clay); color: var(--ink); text-decoration: none; }
+
+    /* Upcoming Activities Band (Direct Wall Grid, no nested box) */
+    #upcoming .digest-panel {
+      max-width: none; background: transparent; border: 0; box-shadow: none; padding: 0;
+    }
+    #upcoming .side-head { margin-bottom: .75rem; }
+    #upcoming .digest {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: .85rem;
+      margin-top: 0; padding-bottom: 0;
+    }
+    #upcoming .digest a {
+      border: 1px solid var(--ink); background: var(--panel); padding: .85rem 1rem;
+      box-shadow: var(--card-shadow);
+    }
+    #upcoming .digest a:hover { background: var(--clay); text-decoration: none; color: var(--ink); }
+
+    /* Shared Entry Controls & Badges */
+    .entry-heading { justify-content: space-between; align-items: start; gap: .6rem; margin-bottom: .55rem; }
+    .edit-entry, .entry-file a, .trail a, .sources a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+    .edit-entry {
+      font-size: .88rem; font-weight: 700; text-decoration: none; gap: .38rem;
+      padding: 0 .45rem; flex: none; border-radius: 2px; color: var(--accent);
+    }
+    .edit-entry:before {
+      content: ""; width: .95rem; height: .95rem; background: currentColor;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M4 16L17 3l4 4L8 20l-5 1zM14 6l4 4'/%3E%3C/svg%3E");
+    }
+    .edit-entry:hover { background: var(--clay); color: var(--ink); text-decoration: none; }
+    .item-tools { flex-wrap: wrap; gap: 0 1.25rem; font-size: .88rem; color: var(--soft); }
+    .overview .item-tools { margin-top: .5rem; }
+    .item-tools details[open] { width: 100%; }
+    .item-tools a, .item-tools summary { font-weight: 600; }
+    .item-tools a { color: var(--ink); }
+    .human-edited {
+      font: 700 .75rem/1.2 var(--mono); text-transform: uppercase; letter-spacing: .04em;
+      color: var(--pine-ink); background: #e2eee6; border: 1px solid var(--pine-ink); padding: .18rem .42rem;
+    }
+
+    summary {
+      display: flex; align-items: center; gap: .6rem; padding: .35rem .25rem .35rem 0;
+      font-weight: 700; width: fit-content; min-height: 2.75rem; list-style: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary:before {
+      content: ""; display: block; width: .42rem; height: .42rem; flex: none;
+      border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(-45deg); margin: 0 .18rem;
+    }
+    details[open] > summary:before { transform: rotate(45deg) translate(-2px, -2px); }
+    .trail { font-size: .92rem; }
+    .trail a { display: block; padding: .55rem 0; border-top: 1px solid var(--hairline); }
+
+    /* Ink-Stamped Kind Badges */
+    .kind {
+      flex: none; white-space: nowrap; border-radius: 2px; padding: .14rem .45rem;
+      font: 700 .75rem/1.25 var(--mono); text-transform: uppercase; letter-spacing: .04em;
+      background: #e2eee6; color: #194d3b; border: 1px solid #194d3b;
+    }
+    .decision { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+    .proposal { background: #fce6d6; color: #7e2e19; border-color: #7e2e19; }
+    .plan { background: #e0eef4; color: #1a4861; border-color: #1a4861; }
+    .delivery { background: #ebe9f7; color: #433673; border-color: #433673; }
+
+    /* Chalkboard Timeline Command Bar */
+    .chalk-bar {
+      background: var(--chalkboard) none center / cover;
+      color: var(--chalk);
+      border: 2px solid var(--ink);
+      box-shadow: var(--poster-shadow);
+      padding: clamp(.9rem, 2vw, 1.35rem);
+      margin-bottom: 1.25rem;
+    }
+    .chalk-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem 1.25rem;
+      padding-bottom: .9rem; border-bottom: 1px dashed #c8c2b3; margin-bottom: .9rem;
+    }
+    .chalk-head h2 { color: var(--chalk); }
+    .switches { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+    .switch {
+      display: inline-flex; align-items: center; gap: .15rem; padding: .2rem;
+      background: #1a1b1a; border: 1px solid #c8c2b3; border-radius: 2px;
+    }
+    .switch button {
+      display: inline-flex; align-items: center; gap: .4rem;
+      padding: .42rem .78rem; min-height: 2.5rem; border: 0; background: transparent;
+      color: var(--chalk); font: 700 .88rem/1.2 var(--sans); border-radius: 2px;
+    }
+    .switch button:hover { background: rgb(245 240 229 / .14); color: var(--chalk); }
+    .switch button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+    .switch svg { width: 1.05rem; height: 1.05rem; stroke: currentColor; stroke-width: 1.8; fill: none; }
+    .zoom-controls {
+      display: inline-flex; align-items: stretch; flex: 0 0 auto;
+    }
+    .zoom-controls button {
+      width: 2.75rem; min-height: 2.75rem; padding: 0; flex: none;
+      font: 700 1.2rem/1 var(--mono); border-radius: 0;
+    }
+    .zoom-controls button:first-child { border-radius: 2px 0 0 2px; }
+    .zoom-controls button:last-child { border-radius: 0 2px 2px 0; margin-left: -1px; }
+    .zoom-controls button:disabled,
+    .zoom-controls button:disabled:hover { opacity: .45; cursor: default; background: transparent; }
+    .zoom-controls select {
+      width: 7.4rem; min-height: 2.75rem; padding: .45rem .55rem; margin: 0 0 0 -1px; flex: 0 0 auto;
+      font: 700 .84rem/1.2 var(--mono); text-transform: uppercase;
+      background: var(--panel); color: var(--ink); border: 1px solid var(--ink); border-radius: 0;
+    }
+    .zoom-controls :is(button, select):hover,
+    .zoom-controls :is(button, select):focus-visible { position: relative; z-index: 1; }
+
+    .filter {
+      display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr auto; gap: .5rem .85rem; align-items: end;
+    }
+    .chalk-bar label { color: var(--chalk); font: 700 .8rem/1.2 var(--mono); text-transform: uppercase; letter-spacing: .04em; }
+    .chalk-bar input, .chalk-bar select {
+      background: var(--paper); color: var(--ink); border: 1.5px solid #c8c2b3; border-radius: 2px;
+    }
+    .chalk-bar button[type="reset"], #filter-toggle {
+      background: var(--ochre); color: var(--ink); border: 1.5px solid var(--chalk); border-radius: 2px;
+      font-weight: 700;
+    }
+    .chalk-bar button[type="reset"]:disabled {
+      background: #1d1e1d; color: #d8d1c2; border-color: #8a8478; opacity: 1; cursor: default;
+    }
+    .chalk-bar button[type="reset"]:not(:disabled):hover { background: var(--paper); }
+    #extra { display: contents; }
+    #count {
+      grid-column: 1 / -1; grid-row: 2; padding: .35rem 0 0;
+      color: #e3d8bb; font: 700 .82rem/1.3 var(--mono); text-transform: uppercase;
+    }
+    #filter-toggle { display: none; }
+    #empty {
+      padding: 1.5rem; border: 1.5px dashed var(--ink); background: var(--panel);
+      font-weight: 600; margin-top: 1rem;
+    }
+
+    /* List Timeline */
+    .list-zoom-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: .55rem .75rem; padding: .55rem .85rem; margin: 0 0 .85rem;
+      background: var(--paper); border: 1px solid var(--ink); box-shadow: var(--card-shadow); border-radius: 2px;
+    }
+    .list-zoom-summary { font: 700 .82rem/1.3 var(--mono); text-transform: uppercase; color: var(--ink); }
+    .list-zoom-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; }
+    #list-jump { width: 12.5rem; flex: 0 0 auto; margin: 0; }
+    #toggle-all-periods { min-height: 2.75rem; padding: .4rem .8rem; font: 700 .86rem/1.2 var(--sans); }
+    .list-period { margin: 1rem 0 .65rem; }
+    #events > .list-period:first-child { margin-top: .2rem; }
+    .list-period-toggle {
+      width: 100%; min-height: 3.1rem; padding: .6rem .95rem;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: .45rem .85rem; text-align: left; background: var(--paper); color: var(--ink);
+      border: 1.5px solid var(--ink); box-shadow: var(--card-shadow); border-radius: 2px; cursor: pointer;
+    }
+    .list-period-toggle:hover { background: var(--clay); }
+    .list-period-toggle:focus-visible { outline: 2.5px solid var(--accent); outline-offset: 2px; }
+    .list-period.is-today .list-period-toggle { background: var(--ochre); color: var(--ink); box-shadow: 3px 3px 0 var(--ink); }
+    .list-period.is-today .list-period-toggle:hover { background: #e6c675; }
+    .list-period.is-subjective .list-period-toggle { background: #fce6d6; border-style: dashed; border-color: var(--accent); }
+    .list-period-title {
+      display: inline-flex; align-items: center; gap: .55rem;
+      font: 700 .9rem/1.25 var(--mono); text-transform: uppercase; letter-spacing: .04em; color: var(--ink);
+    }
+    .list-period-title::before {
+      content: ""; display: inline-block; width: .44rem; height: .44rem; flex: none;
+      border: solid currentColor; border-width: 0 2px 2px 0;
+      transform: rotate(45deg) translate(-1px, -2px); transition: transform .12s ease;
+    }
+    .list-period.is-collapsed .list-period-title::before { transform: rotate(-45deg); }
+    .list-period-meta { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .4rem .65rem; margin-left: auto; }
+    .list-period-mix { font: 600 .78rem/1.25 var(--mono); color: var(--soft); }
+    .list-period.is-today .list-period-mix { color: var(--ink); }
+    .list-period-count {
+      background: var(--ink); color: var(--paper); padding: .18rem .5rem; border-radius: 2px;
+      font: 700 .76rem/1.2 var(--mono); white-space: nowrap;
+    }
+    @media screen {
+      #events .event[data-period-collapsed="true"],
+      #events .today-line[data-period-collapsed="true"] { display: none; }
+    }
+    .today-line {
+      font: 700 .9rem/1.3 var(--mono); text-transform: uppercase; letter-spacing: .04em;
+      background: var(--ochre); color: var(--ink); border: 1.5px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--ink); padding: .6rem .95rem; margin: .5rem 0 .9rem;
+    }
+    .event { display: grid; grid-template-columns: 9.25rem 1fr; position: relative; padding-bottom: .75rem; }
+    .event-date { padding: 1rem 1.35rem 0 0; font: 700 .85rem/1.35 var(--mono); color: var(--soft); }
+    .event[data-when] .event-date { color: var(--accent); }
+    .event-body {
+      min-width: 0; padding: .6rem 1.15rem .45rem;
+      border: 1px solid var(--ink); background: var(--panel); box-shadow: var(--card-shadow); border-radius: 2px;
+    }
+    .event:before { content: ""; position: absolute; top: 0; bottom: 0; left: 8.2rem; width: 2px; background: var(--hairline); }
+    .event-date:after {
+      content: ""; position: absolute; left: calc(8.2rem - 4px); top: 1.35rem; width: 10px; height: 10px;
+      border: 2px solid var(--ink); border-radius: 2px; background: var(--pine);
+    }
+    #upcoming .event-date:after, .event[data-when] .event-date:after { background: var(--accent); }
+    .event:target .event-body, .brief-item:target { box-shadow: 0 0 0 3px var(--accent); }
+    .event p, .source-help { max-width: 70ch; }
+    .meta { gap: .55rem; color: var(--soft); font-size: .88rem; flex-wrap: wrap; }
+    .event-context { min-width: 0; font-weight: 600; }
+    .entry-actions { display: flex; align-items: center; gap: .25rem; flex: none; margin-left: auto; }
+    .star-toggle {
+      display: inline-grid; place-items: center; width: 2.75rem; min-height: 2.75rem; padding: 0;
+      border: 0; background: transparent; color: var(--soft); font-size: 1.25rem;
+    }
+    .star-toggle[aria-pressed="true"], .star-indicator { color: #9a5b08; }
+    .star-indicator { flex: none; font-size: 1rem; }
+
+    .journal > summary { width: 100%; justify-content: space-between; color: var(--ink); padding: .2rem 0; }
+    .journal > summary:before { order: 1; color: var(--accent); }
+    .journal-body, .evidence { color: var(--ink); }
+    .journal-body, .evidence[open] { padding-bottom: .55rem; }
+    .evidence-copy, .journal-body { padding-top: .45rem; font-size: 1rem; text-wrap: pretty; }
+    .evidence blockquote { margin: .6rem 0; padding-left: 1rem; border-left: 3px solid var(--accent); }
+    .sources { list-style: none; margin: .6rem 0 0; padding: 0; font-size: .92rem; }
+    .sources li { border-top: 1px solid var(--hairline); padding: .55rem 0; }
+    .sources a { display: inline-flex; width: fit-content; padding: .25rem 0; }
+    .source-type { font: 700 .78rem/1.2 var(--mono); text-transform: uppercase; color: var(--soft); margin-right: .45rem; }
+    .locator { display: block; color: var(--soft); }
+    .short-title:empty { display: none; }
+    #events .journal:not([open]) .short-title:not(:empty) + .entry-title {
+      position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden;
+    }
+    #events .journal[open] .short-title { display: none; }
+    /* Compact noise reduction: hide secondary tools row when both journal & evidence are closed */
+    #events .event:has(.journal:not([open])):has(.evidence:not([open])) .item-tools { display: none; }
+    .match { color: var(--accent); font: 700 .8rem/1.2 var(--mono); text-transform: uppercase; display: block; margin-top: .35rem; }
+    .match:empty { display: none; }
+
+    /* Horizontal Rail */
+    .across #order-label { display: none; }
+    .across .filter { grid-template-columns: 1.8fr 1fr 1fr auto; }
+    .chart-tools {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: .55rem .75rem; margin: 0;
+      padding: .65rem .85rem; background: var(--paper); border: 1px solid var(--ink); border-bottom: 0;
+    }
+    .chart-nav { display: flex; align-items: center; gap: .45rem; flex: 1 1 16rem; min-width: 0; justify-content: space-between; }
+    .chart-nav button { font: 700 1.2rem/1 var(--mono); width: 2.75rem; padding: 0; flex: none; }
+    .chart-tools button:disabled { opacity: .45; cursor: default; background: transparent; }
+    #jump { width: 11.5rem; flex: 0 0 auto; margin: 0; }
+    #visible-dates {
+      flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      font: 700 .88rem/1.2 var(--mono); text-transform: uppercase; color: var(--ink);
+      text-align: center; font-variant-numeric: tabular-nums; padding-inline: .25rem;
+    }
+    .axis-key { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1.2rem; color: var(--soft); font: 700 .8rem/1.3 var(--mono); text-transform: uppercase; margin: .2rem 0 .55rem; }
+    .axis-key .key-objective:before, .axis-key .key-subjective:before {
+      content: ""; display: inline-block; width: 1.2rem; vertical-align: middle; margin-right: .45rem; border-top: 2px dotted var(--pine);
+    }
+    .axis-key .key-subjective:before { border-top-color: var(--accent); }
+    .axis-key .key-hint { margin-left: auto; color: var(--soft); }
+
+    #rail {
+      --lanes: 4; --axis-height: 3.3rem;
+      display: grid; grid-template-rows: auto var(--axis-height) auto;
+      grid-auto-columns: calc(100% / var(--lanes));
+      overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-color: var(--ink) var(--clay);
+      padding: .75rem 0 .9rem; cursor: grab;
+      background: var(--panel); border: 1px solid var(--ink); box-shadow: var(--poster-shadow);
+    }
+    #rail:active { cursor: grabbing; }
+    #rail.has-subjective { grid-template-rows: auto var(--axis-height) auto auto var(--axis-height) auto; }
+    .axis-date {
+      grid-row: 2; color: var(--paper); display: flex; align-items: center; position: relative; min-width: 0;
+      font: 700 .8rem/1.2 var(--mono); text-transform: uppercase;
+    }
+    .axis-date:before { content: ""; position: absolute; inset-inline: 0; height: 2px; background: var(--pine); }
+    .axis-date.future:before { height: 0; border-top: 2px dotted var(--pine); background: none; }
+    .axis-date .axis-label {
+      position: sticky; left: .55rem; margin-inline: .55rem; z-index: 1; white-space: nowrap;
+      background: var(--ink); color: var(--paper); border: 1px solid var(--ink); border-radius: 2px; padding: .26rem .72rem;
+    }
+    .axis-date:after {
+      content: ""; position: absolute; right: 1px; border: solid var(--pine); border-width: 2px 2px 0 0;
+      width: 6px; height: 6px; transform: rotate(45deg);
+    }
+    .axis-date.today .axis-label {
+      background: var(--ochre); color: var(--ink); border: 1.5px solid var(--ink); font-weight: 800;
+      margin-inline: auto; right: .55rem;
+    }
+    .axis-date.today:before { left: 0; right: auto; width: calc(100% - 50% / var(--span, 1)); }
+    .axis-date.today:after {
+      position: absolute; left: calc(100% - 50% / var(--span, 1)); right: 0;
+      width: auto; height: 0; border: 0; border-top: 2px dotted var(--pine); transform: none;
+    }
+    .rail-slot { grid-row: 2; scroll-snap-align: start; pointer-events: none; }
+
+    .callout {
+      grid-row: 1; display: flex; flex-direction: column; align-items: stretch; gap: .32rem; width: auto; min-width: 0; min-height: 2.75rem;
+      padding: .45rem .6rem; margin: 0 .5rem; background: var(--paper); color: var(--ink); text-align: left;
+      font: 700 .86rem/1.25 var(--sans); border: 1px solid var(--ink); border-radius: 2px;
+      position: relative; box-shadow: 2px 2px 0 rgb(40 40 36 / .16); align-self: end;
+    }
+    .callout-top { display: flex; align-items: center; gap: .35rem; min-width: 0; }
+    .callout-meta {
+      min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1;
+      font: 700 .7rem/1.2 var(--mono); text-transform: uppercase; color: var(--soft);
+    }
+    .callout-title {
+      min-width: 0; overflow: hidden; text-overflow: ellipsis;
+      white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+    }
+    #rail[data-density="hybrid"] .callout[data-priority] { border-left: 3.5px solid var(--accent); }
+    .callout .kind { font-size: .7rem; padding: .1rem .32rem; max-width: 55%; overflow: hidden; text-overflow: ellipsis; }
+    .callout-icon { flex: none; font-family: var(--mono); color: var(--soft); margin-left: auto; }
+    .callout.below { grid-row: 3; align-self: start; }
+    .callout:before, .callout:after {
+      position: absolute; content: ""; left: 50%; top: 100%; background: var(--pine); width: 2px; height: 1.35rem; transform: translateX(-50%);
+    }
+    .callout.below:before, .callout.below:after { top: auto; bottom: 100%; }
+    .callout:after {
+      width: .62rem; height: .62rem; border-radius: 2px; border: 1.5px solid var(--ink);
+      margin-top: -.31rem; background: var(--pine);
+    }
+    .callout.below:after { margin-bottom: -.31rem; }
+    .callout:hover { border-color: var(--accent); background: var(--clay); }
+    #rail .callout:focus-visible { outline-offset: 2px; }
+
+    .axis-date.subjective { grid-row: 5; }
+    .axis-date.subjective:before { height: 0; border-top: 2px dotted var(--accent); background: none; }
+    .axis-date.subjective:after { border-color: var(--accent); }
+    .axis-date.subjective .axis-label { background: var(--accent); color: #fff; }
+    .callout.subjective { grid-row: 4; margin-top: .45rem; border-color: var(--accent); }
+    .callout.subjective.below { grid-row: 6; margin-top: 0; }
+    .callout.subjective:before, .callout.subjective:after { background: var(--accent); }
+    .axis-branch { grid-row: 2 / 6; position: relative; pointer-events: none; z-index: 0; }
+    .axis-branch:before {
+      content: ""; position: absolute; inset: calc(var(--axis-height) / 2) 0 calc(var(--axis-height) / 2) calc(100% - .5rem);
+      border-left: 2px dotted var(--accent); border-bottom: 2px dotted var(--accent);
+    }
+    .callout-stack { grid-row: 3; display: grid; gap: .45rem; align-self: start; min-width: 0; }
+    .callout-stack.above { grid-row: 1; align-self: end; }
+    .callout-stack.subjective { grid-row: 6; }
+    .callout-stack.above.subjective { grid-row: 4; margin-top: .45rem; }
+    .callout-stack .callout,
+    .callout-stack .callout.below,
+    .callout-stack .callout.subjective,
+    .callout-stack .callout.subjective.below { grid-row: auto; margin-top: 0; }
+    .callout-stack:not(.above) .callout:not(:first-child)::before,
+    .callout-stack:not(.above) .callout:not(:first-child)::after,
+    .callout-stack.above .callout:not(:last-child)::before,
+    .callout-stack.above .callout:not(:last-child)::after { display: none; }
+    #rail .callout.is-compact { justify-self: center; min-width: 5.25rem; padding: .35rem .55rem; align-items: center; justify-content: center; }
+    #rail .callout.is-compact .callout-top { justify-content: center; }
+    #rail .callout.is-compact .kind { max-width: none; }
+    #rail .callout.is-compact :is(.callout-title, .callout-meta, .callout-icon) { display: none; }
+
+    /* Hovercard Preview */
+    .entry-preview {
+      position: fixed; z-index: 8; width: min(25rem, calc(100vw - 1.5rem)); padding: .95rem 1.05rem;
+      border: 2px solid var(--ink); border-radius: 2px; background: var(--panel);
+      box-shadow: 6px 6px 0 rgb(40 40 36 / .28); color: var(--ink);
+    }
+    .entry-preview .preview-meta {
+      display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .6rem;
+      font: 700 .78rem/1.2 var(--mono); text-transform: uppercase; color: var(--soft);
+    }
+    .entry-preview h3 { margin: .5rem 0 .35rem; font-size: 1.05rem; line-height: 1.32; }
+    .entry-preview .preview-journal {
+      display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden;
+      font-size: .92rem; text-wrap: pretty;
+    }
+    .entry-preview .preview-hint {
+      margin-top: .55rem; padding-top: .45rem; border-top: 1px solid var(--hairline);
+      font: 700 .74rem/1.2 var(--mono); text-transform: uppercase; color: var(--accent);
+    }
+
+    /* Sources Band */
+    #source-index {
+      border: 1.5px solid var(--ink); background: var(--panel); box-shadow: var(--poster-shadow);
+      padding: .75rem 1.15rem; margin-top: .75rem;
+    }
+    .source-help { margin: .35rem 0 .85rem; }
+    #source-filter { max-width: 32rem; margin: .5rem 0; }
+
+    /* Plaster Footer */
+    footer {
+      padding: 1.5rem 0 2.25rem;
+      background:
+        linear-gradient(rgb(251 248 239 / .90), rgb(251 248 239 / .90)),
+        #eae4d7 none center bottom / cover;
+      color: var(--ink);
+    }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .85rem; }
+    .footer-links { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; }
+    .footer-links > * {
+      display: inline-flex; align-items: center; min-height: 2.75rem; padding: .4rem .85rem;
+      border: 1.5px solid var(--ink); background: var(--panel); color: var(--ink);
+      font: 700 .95rem/1.35 var(--sans); text-decoration: none; border-radius: 5px;
+    }
+    .footer-links > :hover { background: var(--clay); color: var(--ink); text-decoration: none; }
+
+    /* Form Controls */
+    label { display: block; min-width: 0; font-size: .88rem; font-weight: 700; }
+    input, select, button, textarea {
+      width: 100%; min-width: 0; color: var(--ink); background: var(--panel);
+      border: 1px solid var(--ink); border-radius: 2px; padding: .5rem .65rem;
+      font: 400 1rem/1.4 var(--sans); min-height: 2.75rem;
+    }
+    input, select, textarea { display: block; margin-top: .25rem; }
+    button { width: auto; color: var(--ink); font-weight: 700; font-size: .92rem; }
+    button:hover { background: var(--clay); }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    .offline-tools {
+      position: sticky; top: var(--nav-height); z-index: 3; gap: 1rem; justify-content: space-between;
+      background: #e2eee6; padding: .4rem .9rem; border: 1.5px solid var(--ink); margin-top: .75rem;
+    }
+    #dismiss { width: 2.75rem; flex: none; font-size: 1.2rem; }
+    mark { background: #ffe487; color: var(--ink); padding: 0 .12em; border-radius: 1px; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--paper); padding: .85rem; font: 400 .88rem/1.45 var(--mono); border: 1px solid var(--hairline); }
+    .version-list { padding-left: .75rem; border-left: 2px solid var(--ink); }
+    .version summary { display: block; }
+    .version summary:before { display: inline-block; margin-right: .6rem; }
+
+    /* Poster Dialogs */
+    dialog {
+      width: min(47rem, calc(100% - 24px)); max-height: 92dvh;
+      border: 2px solid var(--ink); border-radius: 2px;
+      background: var(--panel); color: var(--ink); padding: 0;
+      box-shadow: 8px 8px 0 rgb(40 40 36 / .32);
+    }
+    dialog:modal { overscroll-behavior: contain; }
+    dialog::backdrop {
+      background: rgb(40 40 36 / .68);
+      overflow: hidden; overscroll-behavior: contain;
+    }
+    .dialog-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+      padding: .85rem 1.35rem; border-bottom: 1.5px solid var(--ink); background: var(--paper); flex: none;
+    }
+    .dialog-head h2 { font-size: clamp(1.45rem, 2.5vw, 1.9rem); margin: 0; }
+    .dialog-close {
+      display: grid; place-items: center; width: 2.75rem; height: 2.75rem; flex: 0 0 auto;
+      background: var(--clay); color: var(--ink); border: 1.5px solid var(--ink); font: 700 1.25rem/1 var(--mono);
+    }
+    .dialog-close:hover { background: var(--accent); color: var(--paper); }
+
+    #reader[open], #edit-form, #workstream-manager[open], #workstream-form {
+      display: flex; flex-direction: column; max-height: 92dvh;
+    }
+    .reader-body, .editor-body { overflow: auto; min-height: 0; flex: 1 1 auto; padding: 1.1rem 1.35rem; overscroll-behavior: contain; }
+    .reader-body h2 {
+      font-family: var(--sans); text-transform: none; font-weight: 800;
+      font-size: clamp(1.35rem, 2.4vw, 1.75rem); line-height: 1.22; margin: .6rem 0 .9rem;
+    }
+    .reader-body .item-tools { margin-top: .75rem; }
+    .reader-body .meta { flex-wrap: wrap; }
+    .reader-nav { display: flex; align-items: center; gap: .45rem; margin-right: auto; }
+    #reader-pos { font: 700 .78rem/1 var(--mono); color: var(--soft); padding: 0 .35rem; white-space: nowrap; }
+    #reader-status { color: var(--soft); font-size: .86rem; flex: 1 1 100%; text-align: right; }
+    #reader-status:empty { display: none; }
+
+    .save-actions {
+      flex: none; padding: .75rem 1.35rem; border-top: 1.5px solid var(--ink);
+      justify-content: flex-end; gap: .55rem; flex-wrap: wrap; background: var(--paper);
+    }
+    .save-entry { background: var(--accent); color: var(--paper); border-color: var(--ink); padding-inline: 1.15rem; }
+    .save-entry:hover { background: var(--accent-hover); color: var(--paper); }
+    .editor-body p, .hint { font-size: .92rem; font-weight: 400; color: var(--soft); margin: .55rem 0; }
+    #entry-editor label { margin: .65rem 0 0; }
+    .timing-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 .85rem; border: 0; margin: 0; padding: 0; min-width: 0; }
+    #entry-editor #reference-fields {
+      border: 1px solid var(--hairline); background: var(--paper);
+      padding: .65rem .85rem .85rem; margin-top: .75rem;
+    }
+    #entry-editor #reference-fields legend {
+      font: 700 .78rem/1.2 var(--mono); text-transform: uppercase; color: var(--soft); padding: 0 .35rem;
+    }
+    textarea { resize: vertical; }
+    #edit-status { flex: 1 1 11rem; color: var(--accent); font-size: .92rem; font-weight: 600; max-height: 18dvh; overflow: auto; }
+    #edit-status:empty { display: none; }
+    #entry-history { margin-top: .75rem; }
+    #entry-editor .star-field { display: flex; align-items: center; gap: .55rem; min-height: 2.75rem; }
+    .star-field input { width: 1.125rem; height: 1.125rem; min-height: 0; margin: 0; accent-color: var(--accent); }
+    .formatting {
+      display: flex; align-items: center; gap: .5rem; flex-wrap: wrap;
+      margin-top: .75rem; padding: .45rem .6rem; background: var(--paper);
+      border: 1px solid var(--ink);
+    }
+    .formatting + label { margin-top: .65rem !important; }
+    .formatting span { font: 700 .78rem/1.2 var(--mono); text-transform: uppercase; color: var(--soft); }
+    .workstream-row { border: 1.5px solid var(--ink); border-radius: 2px; padding: .75rem; margin: .65rem 0; background: var(--paper); }
+    .workstream-row legend { font: 700 .78rem/1.2 var(--mono); text-transform: uppercase; color: var(--soft); padding: 0 .35rem; }
+    .workstream-row label { margin-bottom: .55rem; }
+    .workstream-row button[disabled] {
+      border-style: dashed; background: var(--paper); color: var(--soft); opacity: 1; cursor: default;
+      font: 700 .8rem/1.2 var(--mono); text-transform: uppercase;
+    }
+    #workstream-manager .workstream-status { color: var(--accent); flex: 1 1 100%; margin: 0; font-weight: 600; }
+    #workstream-manager .workstream-status:empty { display: none; }
+    [hidden] { display: none !important; }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1150px) { #rail { --lanes: 3; } }
+    @media (max-width: 1020px) {
+      .executive { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1.25rem 1.5rem; }
+      .filter { grid-template-columns: repeat(3, minmax(0, 1fr)) auto; }
+      .search { grid-column: 1 / -1; }
+      #count { grid-row: 3; }
+      .find span, .find kbd { display: none; }
+      .find { padding: 0; width: 2.75rem; justify-content: center; }
+    }
+    @media (max-width: 890px) { #rail { --lanes: 2; } }
+    @media (min-width: 481px) { #rail[data-density="compact"] { --lanes: 2; } }
+    @media (min-width: 661px) { #rail[data-density="compact"] { --lanes: 3; } }
+    @media (min-width: 891px) { #rail[data-density="compact"] { --lanes: 4; } }
+    @media (min-width: 1100px) { #rail[data-density="compact"] { --lanes: 5; } }
+    @media (min-width: 1240px) { #rail[data-density="compact"] { --lanes: 6; } }
+
+    @media (max-width: 780px) {
+      .bar { flex-wrap: wrap; gap: .25rem .5rem; padding-top: .4rem; }
+      .brand { margin-right: auto; }
+      nav {
+        order: 3; flex-basis: 100%; justify-content: flex-start; border-top: 1px solid var(--hairline);
+        gap: .95rem; overflow-x: auto; scrollbar-width: none; padding: 0 1.5rem 0 .15rem;
+        -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 28px), transparent 100%);
+        mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 28px), transparent 100%);
+      }
+      nav::-webkit-scrollbar { display: none; }
+      nav a { min-height: 2.75rem; font-size: .88rem; padding-inline: .15rem; flex: 0 0 auto; }
+      .executive { grid-template-columns: minmax(0, 1fr); grid-template-areas: "brief" "agenda" "decisions" "recent"; }
+      #extra { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; grid-column: 1 / -1; }
+      .filter { grid-template-columns: 1fr auto; gap: .6rem; }
+      #filter-toggle { display: block; }
+      #filter-toggle[aria-expanded="false"] + #extra { display: none; }
+      #count, .search { grid-column: 1; grid-row: auto; }
+      .event { grid-template-columns: 8rem minmax(0, 1fr); }
+      .event-date { padding-right: .85rem; }
+      .event:before, .event-date:after { display: none; }
+      .chart-nav { order: 3; flex: 1 1 100%; width: 100%; justify-content: space-between; }
+    }
+
+    @media (max-width: 600px) {
+      .brand-stencil { width: 76px; }
+      .brand-tag { font-size: .68rem; }
+      .switches { width: 100%; justify-content: space-between; }
+      .switch { flex: 1 1 auto; }
+      .switch button { flex: 1 1 auto; justify-content: center; padding: .42rem .5rem; }
+      .list-zoom-actions .zoom-controls,
+      .chart-tools .zoom-controls { flex: 1 1 12rem; }
+      .zoom-controls select { flex: 1 1 auto; width: auto; min-width: 6.5rem; }
+      .list-zoom-actions { width: 100%; }
+      #list-jump { flex: 1 1 10rem; width: auto; }
+      .list-period-meta { margin-left: 0; }
+      .event { display: block; }
+      .event-date { padding: .35rem 0; }
+      .event-body { padding: .5rem .85rem .35rem; }
+      .filter, .across .filter { grid-template-columns: 1fr 1fr; gap: .55rem; }
+      .search { grid-column: 1 / -1; }
+      #filter-toggle { grid-column: 1; grid-row: 2; }
+      #clear-filters { grid-column: 2; grid-row: 2; }
+      #extra { grid-column: 1 / -1; grid-template-columns: 1fr; }
+      #count { grid-column: 1 / -1; grid-row: auto; }
+      .axis-key .key-hint { margin-left: 0; }
+      .timing-fields { grid-template-columns: 1fr; }
+      #jump { width: 100%; }
+      #rail { --lanes: 1; --axis-height: 3.85rem; }
+      .callout:before { height: 1rem; }
+      #visible-dates { min-width: 0; }
+      .reader-nav { width: 100%; justify-content: space-between; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+    }
+    @media (prefers-contrast: more) {
+      header, .section-nav, .wall-band, .chalk-bar, footer { background-image: none !important; }
+      .chalk-bar { background: #000; color: #fff; }
+      .event-body, .digest-panel, .brief-intro, .executive #decisions, .stream-list article, .callout { border-width: 2px; }
+    }
+    @media (forced-colors: active) {
+      header, .section-nav, .wall-band, .chalk-bar, footer { background-image: none !important; }
+      .brand-stencil { filter: invert(1); }
+      .event-body, .digest-panel, .brief-intro, .executive #decisions, .callout, dialog { border: 2px solid CanvasText; }
+    }
+    @media print {
+      .section-nav, .chalk-bar, footer, .edit-entry, .star-toggle:not([aria-pressed="true"]), .offline-tools, dialog, .stream svg, .skip, #source-filter, #layout, #chart-view, .hero-jump, .list-zoom-bar, .zoom-controls { display: none !important; }
+      #events[hidden] { display: block !important; }
+      header, .wall-band { background: #fff !important; background-image: none !important; color: #000; border-bottom: 1px solid #000; }
+      .executive { display: block; }
+      .executive > section { margin-bottom: 1rem; box-shadow: none; }
+      .event, .decision-body { break-inside: avoid; }
+    }
+    $theme
+  </style>
+</head>
+<body>
+  $welcome
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute">
+    <defs>
+      <symbol id="search-icon" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+      <symbol id="shop" viewBox="0 0 24 24"><path d="M4 10v11h16V10M2 9l2-6h16l2 6a2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0ZM8 21v-6h5v6M7 9l1-6m4 6V3m5 6-1-6"/></symbol>
+      <symbol id="team" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a7 5 0 0 1 14 0v2m0-17a4 4 0 0 1 0 8m2 3q4 1 4 6"/></symbol>
+      <symbol id="journal-icon" viewBox="0 0 24 24"><path d="M4 3h16v18H4zM8 3v18m3-13h6m-6 4h6"/></symbol>
+      <symbol id="build-icon" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
+      <symbol id="research-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35M8 11h6M11 8v6"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip" href="#content">Skip to project status</a>
+
+  <div class="section-nav">
+    $demo_banner
+    <div class="wrap bar">
+      <a class="brand" href="#top" aria-label="AyeLog, back to top">
+        <svg width="35" height="35" viewBox="-20 -20 40 40" aria-hidden="true"><circle r="15" stroke="currentColor" fill="none"/><circle r="12" stroke="currentColor" fill="none" stroke-dasharray="1 3"/><path d="M0 -20 4 -4 20 0 4 4 0 20 -4 4 -20 0 -4 -4Z" fill="currentColor"/><circle r="3" fill="#ffefcb"/></svg>AyeLog
+      </a>
+      <a class="quick-link" href="#timeline">Timeline</a>
+      <button class="section-toggle" aria-expanded="false" aria-controls="sections" aria-label="Log sections"><svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+      <nav id="sections" aria-label="Log sections">
+        <a href="#content" aria-current="location">Brief</a>
+        <a href="#decisions">Decisions</a>
+        <a href="#workstream-updates">Workstreams</a>
+        <a href="#upcoming">Upcoming</a>
+        <a href="#timeline">Timeline</a>
+        <a href="#references">Sources</a>
+      </nav>
+      <a href="#timeline" class="find" aria-label="Search timeline"><svg aria-hidden="true"><use href="#search-icon"/></svg><span>Search</span><kbd>/</kbd></a>
+    </div>
+  </div>
+
+  $onboard
+  <div id="folder-actions" class="wrap folder-actions" hidden>
+    <span id="folder-name">Offline copy</span>
+    <button id="refresh-log" type="button" hidden>Refresh</button>
+    <button id="change-folder" type="button">Connect folder</button>
+  </div>
+  <main id="content" tabindex="-1">
+    <div class="wrap">
+      <div class="offline-tools" id="offline-tools" hidden>
+        <p id="offline-status" role="status" aria-live="polite"></p>
+        <button type="button" aria-label="Dismiss save message" id="dismiss">×</button>
+      </div>
+    </div>
+
+    <div class="wall-band brief-band">
+      <header id="top" class="wrap">
+        <div>
+          <p class="hero-eyebrow">Private journal · All workstreams</p>
+          <h1>Captain’s <em class="hero-accent">Log</em></h1>
+          <p class="first-guide">Ask your agent for an interview or <a href="#workstream-updates">add a workstream</a>.</p>
+          <p class="range">${history_range}Local time</p>
+          <div class="ledger-pill"><span id="stat-decisions">0 decisions</span> · <span id="stat-upcoming">0 activities</span> · <span id="stat-entries">0 entries</span></div>
+        </div>
+        <button type="button" class="deck-link" id="first-demo">Try demo</button>
+        <div class="hero-actions"><button class="action" data-new="entry">＋ New entry</button> <a class="deck-link" href="#horizontal">Explore timeline →</a></div>
+      </header>
+      <div class="wrap executive">
+        <section aria-labelledby="brief-heading" class="brief-intro">
+          <div class="section-heading"><h2 id="brief-heading">Current position</h2><span class="status-date">$as_of</span></div>
+          <div id="brief-preview"></div>
+          <div class="overview">$overview</div>
+          <div id="stream-links"></div>
+        </section>
+
+        <section class="digest-panel agenda-panel" aria-labelledby="agenda-heading">
+          <div class="side-head"><h2 id="agenda-heading">Up next</h2><a href="#upcoming" id="plans-link">All activities →</a></div>
+          <a id="pending" hidden></a>
+          <div class="digest" id="agenda"></div>
+        </section>
+
+        <section id="decisions" aria-labelledby="choices-heading">
+          <div class="section-heading"><h2 id="choices-heading">Decisions ahead</h2><span class="total"></span></div>
+          <div id="choices">$questions</div><button class="text-btn" data-new="choice">＋ Add a decision</button>
+        </section>
+
+        <section class="digest-panel recent-panel" aria-labelledby="recent-heading">
+          <div class="side-head"><h2 id="recent-heading">Latest entries</h2><a href="#timeline" id="recent-link">All entries →</a></div>
+          <div class="digest" id="recent"></div>
+        </section>
+      </div>
+    </div>
+
+    <section id="workstream-updates" class="wall-band band-green-tile" aria-labelledby="workstream-heading">
+      <div class="wrap">
+        <div class="section-heading"><h2 id="workstream-heading">Workstreams</h2></div>
+        <div class="streams">
+          <div class="stream-list">$current</div>
+          <div class="stream-tools">
+            <button type="button" id="manage-workstreams">Manage workstreams</button>
+            <a href="workstreams.md">Open Markdown</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="upcoming" class="wall-band band-terracotta" aria-labelledby="upcoming-heading">
+      <div class="wrap">
+        <div class="digest-panel">
+          <div class="side-head"><h2 id="upcoming-heading">Upcoming activities</h2><span class="total"></span></div>
+          <p id="empty-upcoming"$upcoming_empty>No upcoming activities are listed.</p>
+          <div class="digest" id="upcoming-events"></div><button class="text-btn" data-new="plan">＋ Plan an activity</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="timeline" class="wall-band band-brick-light" aria-labelledby="timeline-heading">
+      <div class="wrap">
+        <div class="chalk-bar">
+          <div class="chalk-head">
+            <h2 id="timeline-heading">Timeline</h2>
+            <div class="switches">
+              <div class="switch" id="layout" hidden role="group" aria-label="Timeline layout">
+                <button type="button" aria-pressed="true" id="list-view"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M2 4h2m2 0h12M2 10h2m2 0h12M2 16h2m2 0h12"/></svg>List</button>
+                <button type="button" aria-pressed="false" id="horizontal"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M0 10h20M5 10V4H1m14 6v6h4"/><circle cx="5" cy="10" r="1.5"/><circle cx="15" cy="10" r="1.5"/></svg>Horizontal</button>
+              </div>
+              <div class="switch" id="reading-view" hidden role="group" aria-label="Reading view">
+                <button type="button" data-density="compact" aria-pressed="true">Compact</button>
+                <button type="button" data-density="hybrid" aria-pressed="false" title="Show the past three days, today, the next seven days, and starred entries in full">Hybrid</button>
+                <button type="button" data-density="full" aria-pressed="false">Full</button>
+              </div>
+            </div>
+          </div>
+
+          <form class="filter" id="filters" hidden role="search" aria-label="Filter timeline">
+            <label class="search"><span class="sr">Search entries and evidence</span><input type="search" id="search" placeholder="Search entries &amp; evidence"></label>
+            <button type="button" id="filter-toggle" aria-expanded="false" aria-controls="extra">Filters</button>
+            <div id="extra">
+              <label>Workstream<select id="workstream"><option value="">All workstreams</option>$workstreams</select></label>
+              <label>Entry type<select id="kind"><option value="">All types</option>$kinds</select></label>
+              <label id="order-label">Sort<select id="order"><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select></label>
+            </div>
+            <p class="result-count" id="count" aria-live="polite" hidden></p>
+            <button type="reset" id="clear-filters" disabled>Clear filters</button>
+          </form>
+        </div>
+
+        <p id="empty" hidden>No matching entries. Try a different search or clear the filters.</p>
+        <div id="chart-view" hidden>
+          <div class="axis-key" id="axis-key" hidden><span class="key-objective">Dated</span><span class="key-subjective">Soon &amp; Later</span><span class="key-hint">Swipe or drag · ← → · −/+ zoom</span></div>
+          <div class="chart-tools">
+            <select aria-label="Jump to date" id="jump"></select>
+            <div class="chart-nav">
+              <button type="button" id="earlier" aria-label="Earlier entries">←</button>
+              <span id="visible-dates" role="status"></span>
+              <button type="button" id="later" aria-label="Later entries">→</button>
+            </div>
+            <button type="button" id="latest">Latest</button>
+            <button type="button" id="jump-today">Today</button>
+            <div class="zoom-controls" id="chart-zoom-controls" role="group" aria-label="Time scale zoom">
+              <button type="button" id="chart-zoom-out" data-zoom-action="out" aria-label="Zoom out to wider time scale" title="Zoom out (−)">−</button>
+              <select id="chart-zoom-level" class="zoom-level" aria-label="Time scale">
+                <option value="days">Days</option>
+                <option value="weeks">Weeks</option>
+                <option value="months">Months</option>
+                <option value="quarters">Quarters</option>
+              </select>
+              <button type="button" id="chart-zoom-in" data-zoom-action="in" aria-label="Zoom in to finer time scale" title="Zoom in (+)">+</button>
+            </div>
+          </div>
+          <div id="rail" tabindex="0" role="region" aria-label="Horizontal timeline. Use arrow keys to browse, Home or End to jump, − or + to zoom, Enter to read."></div>
+        </div>
+        <div class="list-zoom-bar" id="list-zoom-bar" hidden>
+          <span class="list-zoom-summary" id="list-zoom-summary" aria-live="polite"></span>
+          <div class="list-zoom-actions">
+            <select id="list-jump" aria-label="Jump to period"></select>
+            <button type="button" id="toggle-all-periods">Collapse all</button>
+            <div class="zoom-controls" id="zoom-controls" role="group" aria-label="Time scale zoom">
+              <button type="button" id="zoom-out" data-zoom-action="out" aria-label="Zoom out to wider time scale" title="Zoom out (−)">−</button>
+              <select id="zoom-level" class="zoom-level" aria-label="Time scale">
+                <option value="days">Days</option>
+                <option value="weeks">Weeks</option>
+                <option value="months">Months</option>
+                <option value="quarters">Quarters</option>
+              </select>
+              <button type="button" id="zoom-in" data-zoom-action="in" aria-label="Zoom in to finer time scale" title="Zoom in (+)">+</button>
+            </div>
+          </div>
+        </div>
+        <div id="events">$entries</div>
+      </div>
+    </section>
+
+    <section id="references" class="wall-band band-stucco" aria-labelledby="sources-heading">
+      <div class="wrap">
+        <div class="section-heading"><h2 id="sources-heading">Sources</h2></div>
+        <p class="source-help">Keep the log in its original folder to open linked files.</p>
+        <details id="source-index"><summary>Browse evidence by entry</summary>
+          <label hidden id="source-filter">Search sources and entry titles<input type="search" id="source-search"></label>
+          <p id="source-count" role="status"></p><ul class="sources">$source_index</ul>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <aside class="entry-preview" id="entry-preview" role="tooltip" hidden></aside>
+
+  <dialog id="workstream-manager" aria-labelledby="workstream-manager-title">
+    <form id="workstream-form">
+      <div class="dialog-head">
+        <h2 id="workstream-manager-title">Workstreams</h2>
+        <button type="button" class="dialog-close" id="close-workstreams-top" aria-label="Close workstreams">×</button>
+      </div>
+      <div class="editor-body">
+        <div id="workstream-rows"></div>
+        <button type="button" id="add-workstream">+ Add workstream</button>
+      </div>
+      <div class="editor-actions save-actions">
+        <p class="workstream-status" id="workstream-status" role="status"></p>
+        <button type="button" id="close-workstreams">Cancel</button>
+        <button type="submit" class="save-entry">Save workstreams</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="reader" closedby="any" aria-labelledby="reader-title">
+    <div class="dialog-head">
+      <h2>Entry</h2>
+      <button type="button" class="dialog-close" id="close-reader-top" aria-label="Close entry">×</button>
+    </div>
+    <div class="reader-body"></div>
+    <div class="editor-actions save-actions">
+      <p id="reader-status" role="status"></p>
+      <div class="reader-nav">
+        <button type="button" id="reader-prev" aria-label="Previous entry">← Prev</button>
+        <span id="reader-pos" aria-live="polite"></span>
+        <button type="button" id="reader-next" aria-label="Next entry">Next →</button>
+      </div>
+      <button type="button" class="star-toggle" id="star-reader" aria-label="Star entry" aria-pressed="false"><span aria-hidden="true">☆</span></button>
+      <button type="button" id="edit-callout">Edit entry</button>
+      <button type="button" id="close-reader" class="save-entry">Close</button>
+    </div>
+  </dialog>
+
+  <dialog id="entry-editor" aria-labelledby="edit-heading">
+    <form id="edit-form">
+      <div class="dialog-head">
+        <h2 id="edit-heading" tabindex="-1">Edit entry</h2>
+        <button type="button" class="dialog-close" id="close-editor-top" aria-label="Close editor">×</button>
+      </div>
+      <div class="editor-body">
+        <label>Headline<input type="text" name="title" required></label>
+        <div class="editor-actions formatting" role="group" aria-label="Format selected text">
+          <button type="button" data-format="**"><strong>Bold</strong></button>
+          <button type="button" data-format="=="><mark>Highlight</mark></button>
+          
+        </div>
+        <label><span id="summary-label">Journal entry</span><textarea name="summary" rows="4" required></textarea></label>
+        <div class="field-pair"><label id="kind-field" hidden>Category<select name="entry_kind">$kinds</select></label>
+        <label id="entry-workstream-field" hidden>Workstream<select name="entry_workstream">$workstreams</select></label></div>
+        <label id="star-field" class="star-field" hidden><input name="starred" type="checkbox">Starred</label>
+        <fieldset id="reference-fields" class="timing-fields" hidden>
+          <legend>When</legend>
+          <label>Format<select name="reference_format"><option value="day">Exact date</option><option value="range">Date range</option><option value="month">Month</option><option value="quarter">Quarter</option><option value="subjective">Soon or Later</option></select></label>
+          <label id="reference-date"><span id="reference-date-label">Date</span><input name="reference_date" type="date"></label>
+          <label id="reference-end" hidden>End date<input name="reference_end" type="date"></label>
+          <label id="reference-month" hidden>Month<input name="reference_month" type="month" pattern="[0-9]{4}-[0-9]{2}" placeholder="YYYY-MM"></label>
+          <label id="reference-year" hidden>Year<input name="reference_year" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="YYYY"></label>
+          <label id="reference-quarter" hidden>Quarter<select name="reference_quarter"><option value="Q1">Q1 · January to March</option><option value="Q2">Q2 · April to June</option><option value="Q3">Q3 · July to September</option><option value="Q4">Q4 · October to December</option></select></label>
+          <label id="reference-horizon" hidden>Timing<select name="reference_horizon"><option>Soon</option><option>Later</option></select></label>
+        </fieldset>
+        <label id="as-of-field" hidden>As-of date<input name="timing_value" type="date"></label>
+        <details id="timing-panel" hidden>
+          <summary>Status &amp; recorded date</summary>
+          <fieldset id="timing-fields" class="timing-fields">
+            <label id="placement-field">Status<select name="placement"><option value="date">Journal entry</option><option value="when">Upcoming activity</option></select></label>
+            <label id="recorded-field">Recorded date<input name="recorded" type="date"></label>
+          </fieldset>
+        </details>
+        <label id="short-title-field">Short title (up to 4 words)<input name="short_title"></label>
+        <label id="evidence-field">Evidence notes<textarea name="evidence" rows="5"></textarea></label>
+        <details id="entry-history" hidden>
+          <summary>Version history</summary>
+          <label>Earlier version<select id="entry-revision"></select></label>
+          <pre id="revision-content"></pre>
+        </details>
+      </div>
+      <div class="editor-actions save-actions">
+        <p id="edit-status" role="status" aria-live="polite"></p>
+        <button type="button" id="close-editor">Cancel</button>
+        <button type="submit" class="save-entry">Save entry</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>AyeLog · Your notes are saved in Markdown.</span>
+      <div class="footer-links">$demo_link <a href="AyeLog.md">Agent guide</a></div>
+    </div>
+  </footer>
+
+  <script type="text/plain" id="demo-document">$demo_payload</script>
+  <script type="application/json" id="offline-entries">$offline_entries</script>
+  <script type="application/json" id="workstream-catalog">$workstream_catalog</script>
+  <script>
+    const originalPage = document.body.hasAttribute('data-editor-token') || '$today' ? '' : document.documentElement.outerHTML;
+    const demoDate = '$today';
+    if (demoDate) {
+      document.body.classList.add('sample');
+      document.title = 'AyeLog · Fictional demo';
+      document.querySelector('.hero-eyebrow').textContent = 'Mira’s journal · Three ventures';
+      if (window.parent !== window) document.getElementById('exit-demo').onclick = event => {
+        event.preventDefault();
+        parent.postMessage('exit-ayelog-demo', '*');
+      };
+    } else {
+      document.querySelector('#first-demo').onclick = document.querySelector('#try-demo').onclick = () => {
+        const bytes = Uint8Array.from(atob(document.getElementById('demo-document').textContent), c => c.charCodeAt(0));
+        const modal = document.createElement('dialog');
+        modal.className = 'demo-modal';
+        const frame = document.createElement('iframe');
+        frame.title = 'AyeLog fictional demo';
+        frame.sandbox = 'allow-scripts';
+        frame.srcdoc = new TextDecoder().decode(bytes).replace('<head>', '<head><base href="about:srcdoc">');
+        modal.append(frame);
+        document.body.append(modal);
+        const exit = event => {
+          if (event.source === frame.contentWindow && event.data === 'exit-ayelog-demo') modal.close();
+        };
+        window.addEventListener('message', exit);
+        modal.onclose = () => {
+          window.removeEventListener('message', exit);
+          modal.remove();
+        };
+        modal.showModal();
+      };
+    }
+    const sectionNav = document.querySelector('.section-nav');
+    function updateNavHeight() {
+      document.documentElement.style.setProperty('--nav-height', sectionNav.offsetHeight + 'px');
+    }
+    updateNavHeight();
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(updateNavHeight).observe(sectionNav);
+    } else {
+      window.addEventListener('resize', updateNavHeight);
+    }
+
+    const form = document.querySelector('#filters');
+    const timeline = document.querySelector('#events');
+    const search = document.querySelector('#search');
+    const workstream = document.querySelector('#workstream');
+    const entryWorkstream = document.querySelector('[name="entry_workstream"]');
+    const kind = document.querySelector('#kind');
+    const order = document.querySelector('#order');
+    const count = document.querySelector('#count');
+    const empty = document.querySelector('#empty');
+    const clearFiltersBtn = document.querySelector('#clear-filters');
+    const editorToken = document.body.dataset.editorToken;
+    const editor = document.querySelector('#entry-editor');
+    const editForm = document.querySelector('#edit-form');
+    const editStatus = document.querySelector('#edit-status');
+    const editFields = ['title', 'summary', 'evidence'].map(name => editForm.elements.namedItem(name));
+    const placement = editForm.elements.namedItem('placement');
+    const timingValue = editForm.elements.namedItem('timing_value');
+    const referenceFormat = editForm.elements.namedItem('reference_format');
+    const entryKind = editForm.elements.namedItem('entry_kind');
+    const recordedDate = editForm.elements.namedItem('recorded');
+    const saveButton = editForm.querySelector('.save-entry');
+    const historyPanel = document.querySelector('#entry-history');
+    const versions = document.querySelector('#entry-revision');
+    const versionContent = document.querySelector('#revision-content');
+    const offlineTools = document.querySelector('#offline-tools');
+    const offlineStatus = document.querySelector('#offline-status');
+    let offlineEntries = editorToken ? {} : JSON.parse(document.querySelector('#offline-entries').textContent);
+    const historyHeader = '\n\n<!-- ayelog-versions -->\n## Version history\n\n';
+    const editedBadge = 'Human edited';
+    let workspace;
+    let activeField = editFields[1];
+    let editingEntry;
+    let openingEntry = 0;
+    let saving = false;
+    let starring = false;
+    const workstreamManager = document.querySelector('#workstream-manager');
+    const workstreamForm = document.querySelector('#workstream-form');
+    const workstreamRows = document.querySelector('#workstream-rows');
+    const workstreamStatus = document.querySelector('#workstream-status');
+    let directoryBase;
+    let savingDirectory = false;
+    let openingDirectory = 0;
+
+    function catalogOf(page = document) {
+      return JSON.parse(page.querySelector('#workstream-catalog').textContent);
+    }
+
+    function workstreamId(value) {
+      const aliases = catalogOf().aliases;
+      return Object.hasOwn(aliases, value) ? aliases[value] : value;
+    }
+
+    function applyCatalog(snapshot, page = document) {
+      page.querySelector('#workstream-catalog').textContent = JSON.stringify(snapshot).replaceAll('<', '\\u003c');
+      const names = new Map(snapshot.items.map(item => [item.uid, item.name]));
+      for (const selector of ['#workstream', '[name="entry_workstream"]']) {
+        const select = page.querySelector(selector);
+        const selected = select.value;
+        const options = snapshot.items.map(item => {
+          const option = page.createElement('option');
+          option.value = item.uid;
+          option.textContent = item.name;
+          return option;
+        });
+        if (selector === '#workstream') options.unshift(select.options[0]);
+        select.replaceChildren(...options);
+        if (names.has(selected)) select.value = selected;
+      }
+      for (const entry of timelineEntries(page)) {
+        entry.querySelector('.event-workstream').textContent = names.get(entry.dataset.workstream) || entry.dataset.workstream;
+      }
+      const byUid = new Map(snapshot.items.map(item => [item.uid, item]));
+      for (const card of page.querySelectorAll('.workstream-card[data-workstream]')) {
+        const item = byUid.get(card.dataset.workstream);
+        if (!item) continue;
+        const nameEl = card.querySelector('.workstream-name');
+        if (nameEl) nameEl.textContent = item.name;
+        const descEl = card.querySelector('.workstream-desc');
+        if (descEl) descEl.textContent = item.description || '';
+      }
+      if (page === document) renderOpening();
+    }
+
+    function catalogMarkdown(items) {
+      const names = new Set();
+      const uids = new Set();
+      const blocks = ['# Workstreams'];
+      for (const item of items) {
+        const name = item.name.trim().toLowerCase();
+        if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$$/.test(item.uid) || uids.has(item.uid)) {
+          throw new Error('Each workstream must have a unique lowercase UID.');
+        }
+        if (!name || names.has(name)) throw new Error('Give every workstream a unique name.');
+        names.add(name);
+        uids.add(item.uid);
+        const fields = ['name', 'description', 'owner'].map(field => {
+          const value = item[field].trim();
+          if (/[\r\n]/.test(value)) throw new Error('Use one line per workstream field.');
+          return ('- ' + field[0].toUpperCase() + field.slice(1) + ': ' + value).trimEnd();
+        });
+        blocks.push(['## ' + item.uid, ...fields].join('\n'));
+      }
+      return blocks.join('\n\n') + '\n';
+    }
+
+    function parseCatalog(raw) {
+      const [heading, ...blocks] = raw.replace(/^\uFEFF/, '').replace(/\r\n/g, '\n').split(/^## /m);
+      if (heading.trim() !== '# Workstreams') throw new Error('Expected the Workstreams heading in workstreams.md.');
+      const items = blocks.map(block => {
+        const match = /^([^\n]+)\n- Name:([^\n]*)\n- Description:([^\n]*)\n- Owner:([^\n]*)\s*$$/.exec(block);
+        if (!match) throw new Error('Each workstream needs a UID, Name, Description and Owner.');
+        const [uid, name, description, owner] = match.slice(1).map(value => value.trim());
+        return {uid, name, description, owner};
+      });
+      catalogMarkdown(items);
+      return {raw, items, aliases: catalogOf().aliases};
+    }
+
+    function directoryDraft() {
+      return [...workstreamRows.querySelectorAll('fieldset')].map(row => {
+        const item = {uid: row.dataset.uid};
+        for (const input of row.querySelectorAll('input')) item[input.name] = input.value.trim();
+        return item;
+      });
+    }
+
+    function directoryDirty() {
+      return workstreamManager.open && directoryBase
+        && JSON.stringify(directoryBase.items) !== JSON.stringify(directoryDraft().filter(row => row.name || row.owner || row.description || directoryBase.items.some(existing => existing.uid === row.uid)));
+    }
+
+    function addWorkstreamRow(item) {
+      const row = document.createElement('fieldset');
+      row.className = 'workstream-row';
+      row.dataset.uid = item.uid;
+      const legend = document.createElement('legend');
+      legend.textContent = item.name || 'New workstream';
+      legend.title = item.uid;
+      row.append(legend);
+      const placeholders = {name: 'e.g., Partner outreach', description: 'Short scope or goal', owner: 'Your name (optional)'};
+      for (const field of ['name', 'description', 'owner']) {
+        const label = document.createElement('label');
+        label.textContent = field[0].toUpperCase() + field.slice(1);
+        const input = document.createElement('input');
+        input.name = field;
+        input.value = item[field];
+        input.placeholder = placeholders[field];
+        input.required = field === 'name';
+        label.append(input);
+        row.append(label);
+      }
+      const assigned = timelineEntries().filter(entry => entry.dataset.workstream === item.uid).length;
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.disabled = Boolean(assigned);
+      remove.textContent = assigned ? 'Assigned to ' + assigned + (assigned === 1 ? ' entry' : ' entries') : 'Remove';
+      remove.addEventListener('click', () => row.remove());
+      row.append(remove);
+      workstreamRows.append(row);
+      return row;
+    }
+
+    async function catalogRequest(options) {
+      const response = await fetch('/api/workstreams', options);
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error);
+      return data;
+    }
+
+    async function openWorkstreamManager() {
+      if (demoDate) return;
+      if (workstreamManager.open || editor.open || starring) return;
+      if (!editorToken && !workspace) return folderApp.connect();
+      const request = ++openingDirectory;
+      workstreamRows.replaceChildren();
+      directoryBase = null;
+      workstreamStatus.textContent = 'Opening workstreams…';
+      workstreamForm.querySelector('[type=submit]').disabled = true;
+      document.querySelector('#add-workstream').disabled = true;
+      workstreamManager.showModal();
+      try {
+        let snapshot = catalogOf();
+        if (editorToken) snapshot = await catalogRequest();
+
+        if (!workstreamManager.open || request !== openingDirectory) return;
+        directoryBase = snapshot;
+        snapshot.items.forEach(addWorkstreamRow);
+        workstreamStatus.textContent = '';
+        workstreamForm.querySelector('[type=submit]').disabled = false;
+        document.querySelector('#add-workstream').disabled = false;
+        if (!snapshot.items.length) document.querySelector('#add-workstream').click();
+      } catch (error) {
+        if (request === openingDirectory) workstreamStatus.textContent = error.message;
+      }
+    }
+
+    async function saveDirectCatalog(items) {
+      const raw = catalogMarkdown(items);
+      const snapshot = parseCatalog(raw);
+      const known = new Set(items.map(item => item.uid));
+      if (Object.values(offlineEntries).some(entry => entry.workstream && !known.has(entry.workstream))) {
+        throw new Error('Reassign entries before removing their workstream.');
+      }
+      await folderApp.commit('', 'workstreams.md', directoryBase.raw, raw);
+      return snapshot;
+    }
+
+    function closeDirectory() {
+      if (savingDirectory) return false;
+      return !directoryDirty() || window.confirm('Discard your changes to the workstreams?');
+    }
+
+    document.querySelector('#manage-workstreams').addEventListener('click', openWorkstreamManager);
+    document.querySelector('#add-workstream').addEventListener('click', () => {
+      const uid = 'ws-' + crypto.randomUUID();
+      addWorkstreamRow({uid, name: '', description: '', owner: ''}).querySelector('input').focus();
+    });
+    const closeWorkstreamsHandler = () => { if (closeDirectory()) workstreamManager.close(); };
+    document.querySelector('#close-workstreams').addEventListener('click', closeWorkstreamsHandler);
+    document.querySelector('#close-workstreams-top').addEventListener('click', closeWorkstreamsHandler);
+    workstreamManager.addEventListener('cancel', event => { if (!closeDirectory()) event.preventDefault(); });
+    workstreamForm.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (savingDirectory || !directoryBase) return;
+      const items = directoryDraft();
+      const button = workstreamForm.querySelector('[type=submit]');
+      savingDirectory = true;
+      button.disabled = true;
+      workstreamRows.inert = true;
+      document.querySelector('#add-workstream').disabled = true;
+      workstreamStatus.textContent = 'Saving workstreams…';
+      try {
+        const snapshot = editorToken ? await catalogRequest({
+          method: 'POST', headers: {'Content-Type': 'application/json', 'X-Log-Editor': editorToken},
+          body: JSON.stringify({items, revision: directoryBase.revision})
+        }) : await saveDirectCatalog(items);
+        const {warning, ...catalog} = snapshot;
+        if (!editorToken) {
+          workstreamManager.close();
+          window.scrollTo(0,0);
+          return;
+        }
+        if (editorToken && !warning) { location.replace(location.pathname + '?streams=' + Date.now() + '#top'); return; }
+        directoryBase = catalog;
+        applyCatalog(catalog);
+        updateView();
+        offlineTools.hidden = false;
+        offlineStatus.textContent = warning || 'Workstreams saved.';
+        workstreamManager.close();
+      } catch (error) {
+        workstreamStatus.textContent = editorToken ? error.message : folderApp.explain(error);
+      } finally {
+        savingDirectory = false;
+        button.disabled = false;
+        workstreamRows.inert = false;
+        document.querySelector('#add-workstream').disabled = false;
+      }
+    });
+
+    function makeLink(id, label) {
+      const link = document.createElement('a');
+      link.href = '#' + id;
+      link.textContent = label;
+      return link;
+    }
+
+    function renderOpening() {
+      const lead = document.querySelector('.overview .brief-copy p');
+      document.querySelector('#brief-preview').replaceChildren(...(lead ? [lead.cloneNode(true)] : []));
+      if (lead && lead.parentElement.childElementCount === 1) {
+        lead.hidden = true;
+        document.querySelector('#brief-preview p').hidden = false;
+        document.querySelector('#brief-more summary').textContent = 'References & history';
+      }
+      const streams = [...document.querySelectorAll('.stream-list > article')];
+      document.querySelector('#stream-links').replaceChildren(...streams.map(item =>
+        makeLink(item.id, (item.querySelector('.workstream-name, .entry-title')?.textContent || '').trim())));
+
+      const upcoming = plannedEntries();
+      const recent = timelineEntries().filter(item => item.dataset.date).sort((a, b) =>
+        compareDateGroups(dateGroup(a), dateGroup(b), -1) || a.id.localeCompare(b.id));
+      const today = localDay();
+      const scheduled = upcoming.filter(item => {
+        const [type, start, end] = item.dataset.sort.split('|');
+        return type === '1' && (end || start) >= today;
+      });
+      const flexible = upcoming.filter(item => item.dataset.sort.startsWith('0|'));
+      const activities = [...scheduled.slice(0, 2), ...flexible, ...scheduled.slice(2)];
+      const past = upcoming.filter(item => {
+        const [type, start, end] = item.dataset.sort.split('|');
+        return type === '1' && (end || start) < today;
+      });
+      const pending = document.querySelector('#pending');
+      pending.hidden = !past.length;
+      pending.textContent = 'Review ' + past.length + (past.length === 1 ? ' past activity' : ' past activities');
+      if (past.length) pending.href = '#' + past[0].id;
+      for (const [id, records] of [['agenda', activities], ['recent', recent]]) {
+        const host = document.getElementById(id);
+        host.replaceChildren(...records.slice(0, 3).map(digestLink));
+        if (!records.length) host.textContent = id === 'agenda' ? 'No dates or near-term plans listed.' : 'No entries yet.';
+      }
+      document.querySelector('#plans-link').textContent = 'All activities (' + upcoming.length + ') →';
+    }
+
+    function localDay() {
+      return demoDate || new Intl.DateTimeFormat('sv-SE', {}).format(new Date());
+    }
+    function route() {
+      const hash = location.hash;
+      if (hash === '#dashboard') {
+        history.replaceState(null, '', '#top');
+        window.scrollTo(0, 0);
+        trackSection();
+        return;
+      }
+      if (hash === '#horizontal') setLayout(true);
+      if (hash === '#workstreams') {
+        openWorkstreamManager();
+        return;
+      }
+      if (hash === '#references') document.querySelector('#source-index').open = true;
+      const target = document.getElementById(hash.slice(1));
+      if (target?.closest('.log-item')) openLinkedEntry();
+      else if (target && (hash === '#horizontal' || hash === '#references')) {
+        const destination = hash === '#horizontal' ? document.querySelector('#timeline') : target;
+        destination.scrollIntoView({block: 'start'});
+      }
+      trackSection();
+    }
+
+    function timelineEntries(page = document) {
+      return [...page.querySelectorAll('#events > .event')];
+    }
+    function plannedEntries(page = document) {
+      return timelineEntries(page).filter(item => item.dataset.when)
+        .sort((a, b) => a.dataset.sort.localeCompare(b.dataset.sort) || a.id.localeCompare(b.id));
+    }
+    function dateGroup(item) {
+      const reference = item.dataset.when || item.dataset.date;
+      if (reference.toLowerCase() === 'soon') return '~1';
+      if (reference.toLowerCase() === 'later') return '~2';
+      return reference.split('/')[0];
+    }
+
+    function compareDateGroups(a, b, direction = 1) {
+      if (a.startsWith('~') !== b.startsWith('~')) return a.startsWith('~') ? 1 : -1;
+      if (a.startsWith('~')) return a.localeCompare(b);
+      const anchor = value => quarterStart(value) || value;
+      return direction * (anchor(a).localeCompare(anchor(b)) || a.localeCompare(b));
+    }
+    function digestLink(item) {
+      const link = item.ownerDocument.createElement('a');
+      link.href = '#' + item.id;
+      const meta = item.ownerDocument.createElement('span');
+      meta.append(item.querySelector('.event-date').textContent, item.querySelector('.kind').cloneNode(true));
+      if (isStarred(item)) meta.append(starIndicator(item.ownerDocument));
+      link.append(meta, ...item.querySelector('.entry-title').cloneNode(true).childNodes);
+      return link;
+    }
+
+    function showAgenda(page = document) {
+      const plans = plannedEntries(page);
+      page.querySelector('#upcoming-events').replaceChildren(...plans.map(digestLink));
+      page.querySelector('#empty-upcoming').hidden = Boolean(plans.length);
+    }
+
+    const rail = document.querySelector('#rail');
+    const entryPreview = document.querySelector('#entry-preview');
+    const chart = document.querySelector('#chart-view');
+    const jump = document.querySelector('#jump');
+    const listButton = document.querySelector('#list-view');
+    const chartButton = document.querySelector('#horizontal');
+    const earlier = document.querySelector('#earlier');
+    const later = document.querySelector('#later');
+    const latest = document.querySelector('#latest');
+    const reader = document.querySelector('#reader');
+    const readingView = document.querySelector('#reading-view');
+    const listZoomBar = document.querySelector('#list-zoom-bar');
+    const listZoomSummary = document.querySelector('#list-zoom-summary');
+    const listJump = document.querySelector('#list-jump');
+    const toggleAllPeriods = document.querySelector('#toggle-all-periods');
+    const zoomGroups = [...document.querySelectorAll('.zoom-controls')];
+    const ZOOM_LEVELS = ['days', 'weeks', 'months', 'quarters'];
+    const listPeriodOverrides = new Map();
+    let listDensity = 'compact';
+    let horizontalDensity = 'full';
+    let timelineZoom = 'days';
+    const axis = [];
+    const jumpTargets = new Map();
+    let across = false;
+    let lastScroll = null;
+    let previewAnchor;
+    let previewTimer;
+
+    function hidePreview() {
+      clearTimeout(previewTimer);
+      if (previewAnchor) previewAnchor.removeAttribute('aria-describedby');
+      previewAnchor = undefined;
+      entryPreview.hidden = true;
+    }
+
+    function schedulePreviewClose() {
+      clearTimeout(previewTimer);
+      previewTimer = setTimeout(hidePreview, 140);
+    }
+
+    function showPreview(button, entry) {
+      hidePreview();
+      const meta = document.createElement('div');
+      meta.className = 'preview-meta';
+      const date = document.createElement('span');
+      date.textContent = entry.querySelector('.event-date').textContent;
+      const stream = document.createElement('span');
+      const directory = catalogOf().items.find(item => item.uid === entry.dataset.workstream);
+      stream.textContent = directory?.name || entry.querySelector('.event-workstream').textContent;
+      meta.append(entry.querySelector('.kind').cloneNode(true), date, stream);
+      if (directory?.owner) {
+        const owner = document.createElement('span');
+        owner.textContent = 'Owner · ' + directory.owner;
+        meta.append(owner);
+      }
+      if (isStarred(entry)) meta.append(starIndicator(document));
+      const headline = document.createElement('h3');
+      headline.append(...entry.querySelector('.entry-title').cloneNode(true).childNodes);
+      const excerpt = document.createElement('p');
+      excerpt.className = 'preview-journal';
+      excerpt.textContent = entry.querySelector('.journal-copy p')?.textContent || '';
+      const hint = document.createElement('p');
+      hint.className = 'preview-hint';
+      hint.textContent = 'Click or press Enter to read entry';
+      entryPreview.replaceChildren(meta, headline, excerpt, hint);
+      entryPreview.hidden = false;
+      previewAnchor = button;
+      button.setAttribute('aria-describedby', 'entry-preview');
+      positionPreview();
+    }
+
+    function positionPreview() {
+      if (!previewAnchor) return;
+      const anchor = previewAnchor.getBoundingClientRect();
+      const track = rail.getBoundingClientRect();
+      if (!previewAnchor.isConnected || anchor.right <= track.left || anchor.left >= track.right
+          || anchor.bottom <= 0 || anchor.top >= innerHeight) {
+        hidePreview();
+        return;
+      }
+      const box = entryPreview.getBoundingClientRect();
+      const gap = 8;
+      const left = Math.max(12, Math.min(innerWidth - box.width - 12, anchor.left + (anchor.width - box.width) / 2));
+      const preferredTop = anchor.bottom + gap + box.height <= innerHeight - 12 || anchor.top < box.height + gap + 12
+        ? anchor.bottom + gap : anchor.top - gap - box.height;
+      entryPreview.style.left = left + 'px';
+      entryPreview.style.top = Math.max(12, Math.min(innerHeight - box.height - 12, preferredTop)) + 'px';
+    }
+
+    entryPreview.addEventListener('pointerenter', () => clearTimeout(previewTimer));
+    entryPreview.addEventListener('pointerleave', schedulePreviewClose);
+    window.addEventListener('scroll', positionPreview, {passive: true});
+    rail.addEventListener('scroll', positionPreview, {passive: true});
+    window.addEventListener('resize', positionPreview);
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && previewAnchor) {
+        event.preventDefault();
+        hidePreview();
+      }
+    });
+
+    // Drag-to-scroll on Horizontal Rail without blocking button clicks
+    let railDrag = null;
+    rail.addEventListener('pointerdown', event => {
+      if (event.button !== 0 || event.target.closest('button')) return;
+      railDrag = {x: event.clientX, scrollLeft: rail.scrollLeft};
+    });
+    rail.addEventListener('pointermove', event => {
+      if (!railDrag) return;
+      rail.scrollLeft = railDrag.scrollLeft - (event.clientX - railDrag.x);
+    });
+    window.addEventListener('pointerup', () => { railDrag = null; });
+
+    const readerStar = document.querySelector('#star-reader');
+    const readerStatus = document.querySelector('#reader-status');
+    const readerPrev = document.querySelector('#reader-prev');
+    const readerNext = document.querySelector('#reader-next');
+
+    function isStarred(entry) {
+      return entry.querySelector('.star-toggle').getAttribute('aria-pressed') === 'true';
+    }
+
+    function setStar(button, starred) {
+      button.setAttribute('aria-pressed', String(starred));
+      button.querySelector('span').textContent = starred ? '★' : '☆';
+    }
+
+    function starIndicator(page) {
+      const star = page.createElement('span');
+      star.className = 'star-indicator';
+      star.setAttribute('role', 'img');
+      star.setAttribute('aria-label', 'Starred');
+      star.textContent = '★';
+      return star;
+    }
+
+    function visibleTimelineEntries() {
+      if (across) {
+        return [...rail.querySelectorAll('.callout')].map(btn => document.getElementById(btn.dataset.key)).filter(Boolean);
+      }
+      return timelineEntries().filter(item => !item.hidden);
+    }
+
+    function showEntry(entry) {
+      hidePreview();
+      const body = reader.querySelector('.reader-body');
+      const meta = entry.querySelector('.meta').cloneNode(true);
+      meta.querySelector('.entry-actions').remove();
+      meta.prepend(entry.querySelector('.event-date').textContent);
+      const title = document.createElement('h2');
+      title.id = 'reader-title';
+      title.tabIndex = -1;
+      title.append(...entry.querySelector('.entry-title').cloneNode(true).childNodes);
+      const tools = entry.querySelector('.item-tools').cloneNode(true);
+      for (const element of tools.querySelectorAll('[id],[aria-describedby]')) {
+        element.removeAttribute('id');
+        element.removeAttribute('aria-describedby');
+      }
+      tools.querySelector('.evidence').open = entry.dataset.match === 'Evidence';
+      body.replaceChildren(meta, title, entry.querySelector('.journal-copy').cloneNode(true), tools);
+      reader.dataset.entry = entry.id;
+      readerStatus.textContent = '';
+      setStar(readerStar, isStarred(entry));
+      const list = visibleTimelineEntries();
+      const idx = list.indexOf(entry);
+      readerPrev.disabled = idx <= 0;
+      readerNext.disabled = idx < 0 || idx >= list.length - 1;
+      document.querySelector('#reader-pos').textContent = idx >= 0 ? (idx + 1) + ' of ' + list.length : '';
+      if (!reader.open) reader.showModal();
+      title.focus({preventScroll: true});
+      body.scrollTop = 0;
+    }
+
+    readerPrev.onclick = () => {
+      const list = visibleTimelineEntries();
+      const idx = list.findIndex(item => item.id === reader.dataset.entry);
+      if (idx > 0) showEntry(list[idx - 1]);
+    };
+    readerNext.onclick = () => {
+      const list = visibleTimelineEntries();
+      const idx = list.findIndex(item => item.id === reader.dataset.entry);
+      if (idx >= 0 && idx < list.length - 1) showEntry(list[idx + 1]);
+    };
+    document.querySelector('#close-reader').onclick = () => reader.close();
+    document.querySelector('#close-reader-top').onclick = () => reader.close();
+    document.querySelector('#edit-callout').onclick = () => {
+      reader.close();
+      openEditor(reader.dataset.entry);
+    };
+    readerStar.addEventListener('click', () => toggleStar(reader.dataset.entry, readerStar));
+    reader.addEventListener('close', () => {
+      reader.querySelector('.reader-body').replaceChildren();
+      if (across && !editor.open) rail.querySelector('[data-key="' + reader.dataset.entry + '"]')?.focus({preventScroll: true});
+    });
+
+    // Light-dismiss fallback for browsers without <dialog closedby="any">
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      const outside = (e, dlg) => {
+        const r = dlg.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      let pressedOutside = false;
+      reader.addEventListener('pointerdown', e => { pressedOutside = outside(e, reader); });
+      reader.addEventListener('pointerup', e => { if (pressedOutside && outside(e, reader)) reader.close(); });
+    }
+
+    function hybridWindow() {
+      const today = calendarDay(localDay());
+      const shifted = days => {
+        const day = new Date(today);
+        day.setUTCDate(day.getUTCDate() + days);
+        return day.toISOString().slice(0, 10);
+      };
+      return {first: shifted(-3), last: shifted(7)};
+    }
+
+    function hybridPriority(entry, window) {
+      if (isStarred(entry)) return true;
+      const reference = entry.dataset.when || entry.dataset.date;
+      const [type, start, end] = referenceTiming(reference)[0].split('|');
+      if (type !== '1') return false;
+      const firstDay = /^[0-9]{4}-[0-9]{2}$$/.test(reference) ? reference + '-01' : start;
+      return firstDay <= window.last && (end || start) >= window.first;
+    }
+
+    function setCalloutDensity(button) {
+      button.classList.toggle('is-compact',
+        horizontalDensity === 'compact' || (horizontalDensity === 'hybrid' && !button.hasAttribute('data-priority')));
+    }
+
+    function isoWeekStart(ymd) {
+      const d = calendarDay(ymd);
+      const day = (d.getUTCDay() + 6) % 7;
+      d.setUTCDate(d.getUTCDate() - day);
+      return d.toISOString().slice(0, 10);
+    }
+
+    function isoWeekNumber(ymd) {
+      const d = calendarDay(ymd);
+      const day = (d.getUTCDay() + 6) % 7;
+      d.setUTCDate(d.getUTCDate() + 3 - day);
+      const jan4 = new Date(Date.UTC(d.getUTCFullYear(), 0, 4));
+      return 1 + Math.round(((d - jan4) / 86400000 - 3 + ((jan4.getUTCDay() + 6) % 7)) / 7);
+    }
+
+    function weekLabel(mondayYmd) {
+      const start = calendarDay(mondayYmd);
+      const end = new Date(start);
+      end.setUTCDate(end.getUTCDate() + 6);
+      const wk = 'W' + String(isoWeekNumber(mondayYmd)).padStart(2, '0');
+      const sMon = start.toLocaleString('en-US', {month: 'short', timeZone: 'UTC'});
+      const eMon = end.toLocaleString('en-US', {month: 'short', timeZone: 'UTC'});
+      if (start.getUTCFullYear() !== end.getUTCFullYear()) {
+        return wk + ' · ' + start.getUTCDate() + ' ' + sMon + ' – ' + end.getUTCDate() + ' ' + eMon + ' ' + end.getUTCFullYear();
+      }
+      if (start.getUTCMonth() === end.getUTCMonth()) {
+        return wk + ' · ' + start.getUTCDate() + '–' + end.getUTCDate() + ' ' + eMon + ' ' + end.getUTCFullYear();
+      }
+      return wk + ' · ' + start.getUTCDate() + ' ' + sMon + '–' + end.getUTCDate() + ' ' + eMon + ' ' + end.getUTCFullYear();
+    }
+
+    function shortMonthYear(ym) {
+      const d = calendarDay(ym + '-01');
+      return d.toLocaleString('en-US', {month: 'short', timeZone: 'UTC'}) + ' ' + d.getUTCFullYear();
+    }
+
+    function quarterKey(ymd) {
+      return ymd.slice(0, 4) + '-Q' + Math.ceil(Number(ymd.slice(5, 7)) / 3);
+    }
+
+    function railBucket(reference, zoom) {
+      const lower = reference.toLowerCase();
+      if (lower === 'soon') return '~1';
+      if (lower === 'later') return '~2';
+      const start = reference.split('/')[0];
+      if (zoom === 'days') return start;
+      if (zoom === 'weeks') {
+        if (/^[0-9]{4}-[0-9]{2}-[0-9]{2}$$/.test(start)) return 'W|' + isoWeekStart(start);
+        return start;
+      }
+      if (zoom === 'months') {
+        if (/^[0-9]{4}-[0-9]{2}/.test(start)) return 'M|' + start.slice(0, 7);
+        return start;
+      }
+      const q = quarterStart(start) ? start : quarterKey(start);
+      return 'Q|' + q;
+    }
+
+    function todayBucketKey(zoom, currentDay) {
+      if (zoom === 'weeks') return 'W|' + isoWeekStart(currentDay);
+      if (zoom === 'months') return 'M|' + currentDay.slice(0, 7);
+      if (zoom === 'quarters') return 'Q|' + quarterKey(currentDay);
+      return currentDay;
+    }
+
+    function bucketInfo(key) {
+      if (key === '~1') return {anchor: '~1', label: 'Soon', isQuarter: true};
+      if (key === '~2') return {anchor: '~2', label: 'Later', isQuarter: true};
+      if (key.startsWith('W|')) {
+        const mon = key.slice(2);
+        return {anchor: mon, label: weekLabel(mon), isQuarter: true};
+      }
+      if (key.startsWith('M|')) {
+        const ym = key.slice(2);
+        return {anchor: ym + '-01', label: shortMonthYear(ym), isQuarter: false, timeAttr: ym};
+      }
+      if (key.startsWith('Q|')) {
+        const qk = key.slice(2);
+        return {anchor: quarterStart(qk), label: qk.slice(-2) + ' ' + qk.slice(0, 4), isQuarter: true};
+      }
+      const anchor = quarterStart(key) || (/^[0-9]{4}-[0-9]{2}$$/.test(key) ? key + '-01' : key);
+      return {anchor, label: referenceTiming(key)[1], isQuarter: Boolean(quarterStart(key)), timeAttr: key};
+    }
+
+    function compareBuckets(a, b) {
+      const subA = a.startsWith('~'), subB = b.startsWith('~');
+      if (subA !== subB) return subA ? 1 : -1;
+      if (subA) return a.localeCompare(b);
+      const infoA = bucketInfo(a), infoB = bucketInfo(b);
+      return infoA.anchor.localeCompare(infoB.anchor) || a.localeCompare(b);
+    }
+
+    function shortEntryDay(entry) {
+      const ref = entry.dataset.when || entry.dataset.date;
+      const lower = ref.toLowerCase();
+      if (lower === 'soon' || lower === 'later') return '';
+      const full = entry.querySelector('.event-date').textContent;
+      return full.replace(/ [0-9]{4}$$/, '');
+    }
+
+    function callout(entry, column, below, window) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.tabIndex = -1;
+      button.className = below ? 'callout below' : 'callout';
+      button.dataset.column = column;
+      button.dataset.key = entry.id;
+      button.setAttribute('aria-haspopup', 'dialog');
+      const short = entry.querySelector('.short-title').textContent;
+      const title = entry.querySelector('.entry-title');
+      const label = document.createElement('span');
+      label.className = 'callout-title';
+      label.append(...(short ? [short] : title.cloneNode(true).childNodes));
+      const icon = document.createElement('span');
+      icon.className = 'callout-icon';
+      icon.setAttribute('aria-hidden', 'true');
+      icon.textContent = '→';
+      const streamName = entry.querySelector('.event-workstream').textContent;
+      const details = [entry.querySelector('.event-date').textContent, entry.dataset.kind, streamName];
+      const starred = isStarred(entry);
+      button.toggleAttribute('data-priority', hybridPriority(entry, window));
+      setCalloutDensity(button);
+      if (starred) details.push('Starred');
+      if (entry.dataset.match) details.push('Match in ' + entry.dataset.match.toLowerCase());
+      button.setAttribute('aria-label', [label.textContent, ...details].join(' · '));
+      const topRow = document.createElement('span');
+      topRow.className = 'callout-top';
+      const kindBadge = entry.querySelector('.kind').cloneNode(true);
+      kindBadge.setAttribute('aria-hidden', 'true');
+      topRow.append(kindBadge);
+      if (starred) {
+        const star = starIndicator(document);
+        star.setAttribute('aria-hidden', 'true');
+        topRow.append(star);
+      }
+      const meta = document.createElement('span');
+      meta.className = 'callout-meta';
+      meta.setAttribute('aria-hidden', 'true');
+      const dayPart = timelineZoom === 'days' ? '' : shortEntryDay(entry);
+      meta.textContent = [dayPart, streamName].filter(Boolean).join(' · ');
+      topRow.append(meta, icon);
+      button.append(topRow, label);
+      button.onclick = () => showEntry(entry);
+      button.addEventListener('pointerenter', event => { if (event.pointerType !== 'touch') showPreview(button, entry); });
+      button.addEventListener('pointerleave', schedulePreviewClose);
+      button.addEventListener('focus', () => showPreview(button, entry));
+      button.addEventListener('blur', hidePreview);
+      return button;
+    }
+
+    function syncZoomControls() {
+      const idx = ZOOM_LEVELS.indexOf(timelineZoom);
+      for (const group of zoomGroups) {
+        group.querySelector('.zoom-level').value = timelineZoom;
+        group.querySelector('[data-zoom-action="in"]').disabled = idx <= 0;
+        group.querySelector('[data-zoom-action="out"]').disabled = idx >= ZOOM_LEVELS.length - 1;
+      }
+    }
+
+    function stepZoom(delta) {
+      const idx = ZOOM_LEVELS.indexOf(timelineZoom);
+      const next = ZOOM_LEVELS[idx + delta];
+      if (next) setZoom(next);
+    }
+
+    function defaultPeriodCollapsed(zoom, key, todayKey, hasFilter) {
+      if (zoom === 'days' || hasFilter) return false;
+      if (zoom === 'weeks') return false;
+      if (zoom === 'months') return key !== todayKey;
+      return true;
+    }
+
+    function periodMixText(items) {
+      const starred = items.filter(isStarred).length;
+      const counts = new Map();
+      for (const item of items) {
+        const k = item.dataset.kind || 'Entry';
+        counts.set(k, (counts.get(k) || 0) + 1);
+      }
+      const parts = [];
+      if (starred) parts.push('★ ' + starred);
+      const topKinds = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 3);
+      for (const [k, n] of topKinds) parts.push(n + ' ' + (n === 1 ? k : k === 'Delivery' ? 'Deliveries' : k + 's'));
+      return parts.join(' · ');
+    }
+
+    function renderListPeriods() {
+      for (const el of timeline.querySelectorAll('.list-period')) el.remove();
+      for (const entry of timelineEntries()) delete entry.dataset.periodCollapsed;
+      const marker = timeline.querySelector('.today-line');
+      if (marker) delete marker.dataset.periodCollapsed;
+      if (across) {
+        listZoomBar.hidden = true;
+        return;
+      }
+      const visible = timelineEntries().filter(entry => !entry.hidden);
+      if (!visible.length) {
+        listZoomBar.hidden = true;
+        return;
+      }
+      if (timelineZoom === 'days') {
+        listZoomSummary.textContent = visible.length + (visible.length === 1 ? ' entry' : ' entries');
+        listJump.hidden = true;
+        toggleAllPeriods.hidden = true;
+        listZoomBar.hidden = false;
+        return;
+      }
+      listJump.hidden = false;
+      toggleAllPeriods.hidden = false;
+      const groups = new Map();
+      for (const entry of visible) {
+        const key = railBucket(entry.dataset.when || entry.dataset.date, timelineZoom);
+        if (!groups.has(key)) groups.set(key, []);
+        groups.get(key).push(entry);
+      }
+      const currentDay = localDay();
+      const todayKey = todayBucketKey(timelineZoom, currentDay);
+      const direction = order.value === 'oldest' ? 1 : -1;
+      const hasFilter = Boolean(search.value.trim() || workstream.value || kind.value);
+
+      const objective = [...groups.keys()].filter(k => !k.startsWith('~'))
+        .sort((a, b) => compareBuckets(a, b) * direction);
+      const orderedKeys = [...objective];
+      if (groups.has('~1')) {
+        if (direction === -1) {
+          let idx = orderedKeys.indexOf(todayKey);
+          if (idx < 0) idx = orderedKeys.findIndex(k => compareBuckets(k, todayKey) < 0);
+          orderedKeys.splice(idx < 0 ? orderedKeys.length : idx, 0, '~1');
+        } else {
+          let idx = orderedKeys.indexOf(todayKey);
+          if (idx >= 0) idx += 1;
+          else {
+            const after = orderedKeys.findIndex(k => compareBuckets(k, todayKey) > 0);
+            idx = after < 0 ? orderedKeys.length : after;
+          }
+          orderedKeys.splice(idx, 0, '~1');
+        }
+      }
+      if (groups.has('~2')) {
+        if (direction === -1) orderedKeys.unshift('~2');
+        else orderedKeys.push('~2');
+      }
+
+      const jumpPrompts = {weeks: 'Jump to week', months: 'Jump to month', quarters: 'Jump to quarter'};
+      const unitNames = {weeks: ['week', 'weeks'], months: ['month', 'months'], quarters: ['quarter', 'quarters']};
+      listJump.replaceChildren(new Option(jumpPrompts[timelineZoom], ''));
+      const fragment = document.createDocumentFragment();
+      let anyCollapsed = false;
+      let markerPlaced = false;
+
+      for (const key of orderedKeys) {
+        const items = groups.get(key);
+        const info = bucketInfo(key);
+        const isToday = key === todayKey;
+        const isSubj = key.startsWith('~');
+        const overrideKey = timelineZoom + '|' + key;
+        const collapsed = listPeriodOverrides.has(overrideKey)
+          ? listPeriodOverrides.get(overrideKey)
+          : defaultPeriodCollapsed(timelineZoom, key, todayKey, hasFilter);
+        if (collapsed) anyCollapsed = true;
+
+        const headingText = isToday ? 'Today · ' + info.label : info.label;
+        const countLabel = items.length + (items.length === 1 ? ' entry' : ' entries');
+        listJump.add(new Option(headingText + ' (' + items.length + ')', key));
+
+        const header = document.createElement('div');
+        header.className = 'list-period' + (isToday ? ' is-today' : '') + (isSubj ? ' is-subjective' : '') + (collapsed ? ' is-collapsed' : '');
+        header.id = 'list-period-' + key.replace(/[^a-zA-Z0-9_-]/g, '_');
+        header.dataset.periodKey = key;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'list-period-toggle';
+        btn.dataset.periodKey = key;
+        btn.setAttribute('aria-expanded', String(!collapsed));
+
+        const titleSpan = document.createElement('span');
+        titleSpan.className = 'list-period-title';
+        titleSpan.textContent = headingText;
+
+        const metaSpan = document.createElement('span');
+        metaSpan.className = 'list-period-meta';
+        const mixText = periodMixText(items);
+        if (mixText) {
+          const mixSpan = document.createElement('span');
+          mixSpan.className = 'list-period-mix';
+          mixSpan.textContent = mixText;
+          metaSpan.append(mixSpan);
+        }
+        const countSpan = document.createElement('span');
+        countSpan.className = 'list-period-count';
+        countSpan.textContent = countLabel;
+        metaSpan.append(countSpan);
+
+        btn.append(titleSpan, metaSpan);
+        header.append(btn);
+        fragment.append(header);
+
+        let insertedTodayLine = false;
+        for (const entry of items) {
+          if (isToday && marker && !insertedTodayLine) {
+            const entryGroup = dateGroup(entry);
+            const pastToday = direction === -1 ? compareDateGroups(entryGroup, currentDay) <= 0 : compareDateGroups(entryGroup, currentDay) >= 0;
+            if (pastToday) {
+              if (collapsed) marker.dataset.periodCollapsed = 'true';
+              fragment.append(marker);
+              insertedTodayLine = true;
+              markerPlaced = true;
+            }
+          }
+          if (collapsed) entry.dataset.periodCollapsed = 'true';
+          fragment.append(entry);
+        }
+        if (isToday && marker && !insertedTodayLine) {
+          if (collapsed) marker.dataset.periodCollapsed = 'true';
+          fragment.append(marker);
+          markerPlaced = true;
+        }
+      }
+      if (marker && !markerPlaced) {
+        marker.dataset.periodCollapsed = 'true';
+        fragment.append(marker);
+      }
+      for (const hiddenEntry of timelineEntries()) {
+        if (hiddenEntry.hidden) fragment.append(hiddenEntry);
+      }
+      timeline.append(fragment);
+
+      const [unitOne, unitMany] = unitNames[timelineZoom];
+      const periodCount = orderedKeys.length;
+      listZoomSummary.textContent = 'Grouped by ' + unitOne + ' · ' + periodCount + ' ' + (periodCount === 1 ? unitOne : unitMany)
+        + ' · ' + visible.length + (visible.length === 1 ? ' entry' : ' entries');
+      toggleAllPeriods.textContent = anyCollapsed ? 'Expand all' : 'Collapse all';
+      toggleAllPeriods.dataset.action = anyCollapsed ? 'expand' : 'collapse';
+      listZoomBar.hidden = false;
+    }
+
+    function setZoom(nextZoom) {
+      if (!ZOOM_LEVELS.includes(nextZoom) || timelineZoom === nextZoom) return;
+      timelineZoom = nextZoom;
+      lastScroll = null;
+      syncZoomControls();
+      if (across) drawRail();
+      else sortTimeline();
+    }
+
+    function railEntryPhase(entry, currentDay) {
+      const ref = entry.dataset.when || entry.dataset.date;
+      const lower = ref.toLowerCase();
+      if (lower === 'soon' || lower === 'later') return 'subjective';
+      const [type, start, end] = referenceTiming(ref)[0].split('|');
+      if (type !== '1') return 'future';
+      if (/^[0-9]{4}-[0-9]{2}$$/.test(ref)) {
+        const curMonth = currentDay.slice(0, 7);
+        if (ref < curMonth) return 'past';
+        if (ref > curMonth) return 'future';
+        return entry.dataset.when ? 'future' : 'past';
+      }
+      if (quarterStart(ref)) {
+        const curQuarter = quarterKey(currentDay);
+        if (ref < curQuarter) return 'past';
+        if (ref > curQuarter) return 'future';
+        return entry.dataset.when ? 'future' : 'past';
+      }
+      const lastDay = end || start;
+      if (lastDay < currentDay) return 'past';
+      if (start > currentDay) return 'future';
+      return 'today';
+    }
+
+    function horizontalBucketKey(entry, zoom, currentDay) {
+      const ref = entry.dataset.when || entry.dataset.date;
+      const phase = railEntryPhase(entry, currentDay);
+      if (phase === 'subjective') return ref.toLowerCase() === 'soon' ? '~1' : '~2';
+      if (phase === 'today') return 'T|' + currentDay;
+      return (phase === 'past' ? 'P|' : 'F|') + railBucket(ref, zoom);
+    }
+
+    function horizontalBucketRank(key) {
+      if (key.startsWith('P|')) return 0;
+      if (key.startsWith('T|')) return 1;
+      if (key.startsWith('F|')) return 2;
+      return 3;
+    }
+
+    function compareHorizontalBuckets(a, b) {
+      const ra = horizontalBucketRank(a), rb = horizontalBucketRank(b);
+      if (ra !== rb) return ra - rb;
+      if (ra === 3) return a.localeCompare(b);
+      return compareBuckets(a.slice(2), b.slice(2));
+    }
+
+    function drawRail() {
+      hidePreview();
+      syncZoomControls();
+      const currentDay = localDay();
+      const todayKey = 'T|' + currentDay;
+      const window = hybridWindow();
+      const groups = new Map([[todayKey, []]]);
+      for (const entry of timelineEntries().filter(item => !item.hidden)) {
+        const key = horizontalBucketKey(entry, timelineZoom, currentDay);
+        if (!groups.has(key)) groups.set(key, []);
+        groups.get(key).push(entry);
+      }
+      chart.hidden = false;
+      listZoomBar.hidden = true;
+      rail.replaceChildren();
+      const jumpPrompts = {days: 'Jump to date', weeks: 'Jump to week', months: 'Jump to month', quarters: 'Jump to quarter'};
+      jump.replaceChildren(new Option(jumpPrompts[timelineZoom], ''));
+      jumpTargets.clear();
+      axis.length = 0;
+      const hasSubjective = groups.has('~1') || groups.has('~2');
+      rail.classList.toggle('has-subjective', hasSubjective);
+      document.querySelector('#axis-key').hidden = !hasSubjective;
+      let todayColumn = 0;
+      let subjectiveColumn = 0;
+      for (const key of [...groups.keys()].sort(compareHorizontalBuckets)) {
+        const items = groups.get(key).sort((a, b) => {
+          const sa = referenceTiming(a.dataset.when || a.dataset.date)[0];
+          const sb = referenceTiming(b.dataset.when || b.dataset.date)[0];
+          return sa.localeCompare(sb) || a.id.localeCompare(b.id);
+        });
+        const today = key === todayKey;
+        const subjective = key.startsWith('~');
+        const future = key.startsWith('F|');
+        const rawKey = subjective ? key : key.slice(2);
+        const info = bucketInfo(rawKey);
+        const countSuffix = timelineZoom !== 'days' && items.length ? ' · ' + items.length : '';
+        const label = (today ? 'Today · ' + info.label : info.label) + countSuffix;
+        const splitPeriod = !today && !subjective && groups.has((future ? 'P|' : 'F|') + rawKey);
+        const jumpLabel = splitPeriod ? info.label + (future ? ' (upcoming)' : ' (past)') + countSuffix : label;
+        if (today) todayColumn = axis.length;
+        jump.add(new Option(jumpLabel, key));
+        const firstColumn = subjective ? subjectiveColumn : axis.length + 1;
+        const maxAbove = 2;
+        const maxBelow = 7;
+        const entriesPerColumn = maxAbove + maxBelow;
+        const columns = Math.max(1, Math.ceil(items.length / entriesPerColumn));
+        if (today && hasSubjective) {
+          subjectiveColumn = firstColumn + columns;
+          const branch = document.createElement('div');
+          branch.className = 'axis-branch';
+          branch.style.gridColumn = subjectiveColumn - 1;
+          branch.setAttribute('aria-hidden', 'true');
+          rail.append(branch);
+        }
+        const marker = document.createElement('div');
+        marker.className = today ? 'axis-date today' : 'axis-date';
+        marker.classList.toggle('subjective', subjective);
+        marker.classList.toggle('future', future);
+        if (today) marker.style.setProperty('--span', String(columns));
+        marker.style.gridColumn = firstColumn + ' / span ' + columns;
+        const stamp = document.createElement(subjective || info.isQuarter ? 'span' : 'time');
+        stamp.className = 'axis-label';
+        if (stamp.matches('time') && info.timeAttr) stamp.dateTime = info.timeAttr;
+        stamp.textContent = label;
+        marker.append(stamp);
+        rail.append(marker);
+        jumpTargets.set(key, {column: firstColumn - 1, marker, subjective});
+        for (let i = 0; i < columns; i++) {
+          const column = firstColumn + i;
+          if (!axis[column - 1]) {
+            const slot = document.createElement('div');
+            slot.className = 'rail-slot';
+            slot.style.gridColumn = column;
+            slot.setAttribute('aria-hidden', 'true');
+            axis[column - 1] = slot;
+            rail.append(slot);
+          }
+          axis[column - 1].dataset[subjective ? 'horizon' : 'label'] = info.label;
+          const chunk = items.slice(i * entriesPerColumn, (i + 1) * entriesPerColumn);
+          if (!chunk.length) continue;
+          const aboveCount = chunk.length <= 2 ? 1 : maxAbove;
+          const above = chunk.slice(0, aboveCount);
+          const below = chunk.slice(aboveCount);
+          const topStack = document.createElement('div');
+          topStack.className = subjective ? 'callout-stack above subjective' : 'callout-stack above';
+          topStack.style.gridColumn = column;
+          topStack.append(...above.map(entry => {
+            const button = callout(entry, column, false, window);
+            button.classList.toggle('subjective', subjective);
+            return button;
+          }));
+          rail.append(topStack);
+          if (below.length) {
+            const stack = document.createElement('div');
+            stack.className = subjective ? 'callout-stack subjective' : 'callout-stack';
+            stack.style.gridColumn = column;
+            stack.append(...below.map(entry => {
+              const button = callout(entry, column, true, window);
+              button.classList.toggle('subjective', subjective);
+              return button;
+            }));
+            rail.append(stack);
+          }
+        }
+        if (subjective) subjectiveColumn += columns;
+      }
+      if (lastScroll === null) {
+        const width = axis[0].getBoundingClientRect().width;
+        const preceding = Math.max(0, Math.floor(rail.clientWidth / width / 2));
+        // On a single-column screen start on a result, even if today is empty.
+        const first = !preceding && !groups.get(todayKey).length && axis.length > 1
+          ? (todayColumn ? todayColumn - 1 : 1) : Math.max(0, todayColumn - preceding);
+        rail.scrollLeft = first * width;
+      } else {
+        rail.scrollLeft = lastScroll;
+      }
+      document.querySelector('#jump-today').onclick = () => moveTo(todayColumn);
+      updateRange();
+    }
+
+    function updateRange() {
+      if (!across || !rail.clientWidth || !axis.length) return;
+      const width = axis[0].getBoundingClientRect().width;
+      lastScroll = rail.scrollLeft;
+      const first = Math.max(0, Math.round(rail.scrollLeft / width));
+      const last = Math.min(axis.length - 1, first + Math.round(rail.clientWidth / width) - 1);
+      const range = document.querySelector('#visible-dates');
+      const visibleSlots = axis.slice(first, last + 1);
+      const dates = visibleSlots.map(slot => slot.dataset.label).filter(Boolean);
+      const horizons = [...new Set(visibleSlots.map(slot => slot.dataset.horizon).filter(Boolean))];
+      const dateRange = dates[0] === dates.at(-1) ? dates[0] : dates[0] + ' – ' + dates.at(-1);
+      const label = [dateRange, horizons.join(' / ')].filter(Boolean).join(' · ');
+      if (range.textContent !== label) {
+        range.textContent = label;
+        range.title = label;
+      }
+      const visibleButtons = [...rail.querySelectorAll('button')].filter(button =>
+        Number(button.dataset.column) > first && Number(button.dataset.column) <= last + 1);
+      const focused = document.activeElement;
+      const active = visibleButtons.includes(focused) ? focused : visibleButtons[0];
+      for (const button of rail.querySelectorAll('button')) button.tabIndex = button === active ? 0 : -1;
+      if (focused?.matches('.callout') && rail.contains(focused) && active && focused !== active) active.focus({preventScroll: true});
+      earlier.disabled = first === 0;
+      later.disabled = latest.disabled = last === axis.length - 1;
+    }
+    function moveTo(index) {
+      if (axis.length) rail.scrollLeft = index * axis[0].getBoundingClientRect().width;
+    }
+    function step(direction) {
+      rail.scrollLeft += Math.round(rail.clientWidth * direction);
+    }
+    earlier.onclick = () => step(-1);
+    later.onclick = () => step(1);
+    latest.onclick = () => moveTo(axis.length);
+    rail.addEventListener('scroll', updateRange, {passive: true});
+    window.addEventListener('resize', updateRange);
+    rail.addEventListener('keydown', event => {
+      if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End', 'Enter'].includes(event.key)) return;
+      if (event.key === 'Enter' && event.target !== rail) return;
+      event.preventDefault();
+      const buttons = [...rail.querySelectorAll('button')];
+      const current = event.target === rail ? rail.querySelector('[tabindex="0"]') : event.target;
+      if (event.key === 'Enter') return current?.click();
+      const direction = ['ArrowLeft', 'ArrowUp'].includes(event.key) ? -1 : 1;
+      const index = event.key === 'Home' ? 0 : event.key === 'End' ? buttons.length - 1
+        : buttons.indexOf(current) + direction;
+      const next = buttons[index];
+      if (!next) return;
+      next.focus({preventScroll: true});
+      next.scrollIntoView({block: 'nearest', inline: 'nearest'});
+      updateRange();
+    });
+    jump.onchange = () => {
+      const target = jumpTargets.get(jump.value);
+      if (!target) return;
+      moveTo(target.column);
+      if (target.subjective) target.marker.scrollIntoView({block: 'nearest', inline: 'nearest'});
+      jump.value = '';
+    };
+    for (const group of zoomGroups) {
+      group.querySelector('[data-zoom-action="in"]').onclick = () => stepZoom(-1);
+      group.querySelector('[data-zoom-action="out"]').onclick = () => stepZoom(1);
+      const select = group.querySelector('.zoom-level');
+      select.onchange = () => setZoom(select.value);
+    }
+    listJump.onchange = () => {
+      const key = listJump.value;
+      if (!key) return;
+      listPeriodOverrides.set(timelineZoom + '|' + key, false);
+      renderListPeriods();
+      const header = [...timeline.querySelectorAll('.list-period')].find(el => el.dataset.periodKey === key);
+      if (header) {
+        header.scrollIntoView({block: 'start'});
+        header.querySelector('.list-period-toggle')?.focus({preventScroll: true});
+      }
+      listJump.value = '';
+    };
+    toggleAllPeriods.onclick = () => {
+      const expand = toggleAllPeriods.dataset.action === 'expand';
+      for (const header of timeline.querySelectorAll('.list-period')) {
+        listPeriodOverrides.set(timelineZoom + '|' + header.dataset.periodKey, !expand);
+      }
+      renderListPeriods();
+    };
+    timeline.addEventListener('click', event => {
+      const toggle = event.target.closest('.list-period-toggle');
+      if (!toggle) return;
+      const key = toggle.dataset.periodKey;
+      const collapsed = toggle.getAttribute('aria-expanded') === 'true';
+      listPeriodOverrides.set(timelineZoom + '|' + key, collapsed);
+      renderListPeriods();
+      const updated = [...timeline.querySelectorAll('.list-period-toggle')].find(el => el.dataset.periodKey === key);
+      updated?.focus({preventScroll: true});
+    });
+    document.querySelector('#timeline').addEventListener('keydown', event => {
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(event.target?.tagName) || event.target?.isContentEditable) return;
+      if (event.key === '+' || event.key === '=') {
+        event.preventDefault();
+        stepZoom(-1);
+      } else if (event.key === '-' || event.key === '_') {
+        event.preventDefault();
+        stepZoom(1);
+      }
+    });
+
+    function setLayout(horizontal) {
+      if (across === horizontal) return;
+      if (across) lastScroll = rail.scrollLeft;
+      across = horizontal;
+      listButton.setAttribute('aria-pressed', String(!across));
+      chartButton.setAttribute('aria-pressed', String(across));
+      document.querySelector('#timeline').classList.toggle('across', across);
+      timeline.hidden = across;
+      chart.hidden = !across;
+      if (across) listZoomBar.hidden = true;
+      syncReadingView();
+      syncZoomControls();
+      if (!across) sortTimeline();
+      updateView();
+    }
+    document.querySelector('#layout').hidden = false;
+    syncZoomControls();
+    document.querySelector('#recent-link').addEventListener('click', () => {
+      setLayout(false);
+      form.reset();
+    });
+    chartButton.onclick = () => {
+      setLayout(true);
+      history.replaceState(null, '', '#horizontal');
+    };
+    listButton.onclick = () => {
+      setLayout(false);
+      history.replaceState(null, '', '#timeline');
+    };
+
+    function presentBrief() {
+      const overview = document.querySelector('.overview');
+      const heading = overview.querySelector('.entry-title');
+      if (!heading) return;
+      heading.classList.toggle('sr', heading.textContent.trim() === 'Summary');
+      const copy = overview.querySelector('.brief-copy');
+      const paragraph = copy.firstElementChild;
+      if (!Intl.Segmenter || copy.childElementCount !== 1 || !paragraph?.matches('p')
+          || paragraph.childElementCount || paragraph.textContent.length < 450) return;
+      const sentences = Array.from(new Intl.Segmenter('en', {granularity: 'sentence'}).segment(paragraph.textContent), s => s.segment);
+      if (sentences.length < 6) return;
+      const groups = [sentences.slice(0, 2), sentences.slice(2, Math.ceil(sentences.length / 2) + 1),
+                      sentences.slice(Math.ceil(sentences.length / 2) + 1)];
+      copy.replaceChildren(...groups.map((group, index) => {
+        const p = document.createElement('p');
+        p.textContent = group.join('');
+        if (!index) p.className = 'lead';
+        return p;
+      }));
+    }
+
+    const sectionToggle = sectionNav.querySelector('.section-toggle');
+    function closeSections() { sectionToggle.setAttribute('aria-expanded', 'false'); }
+    sectionToggle.onclick = () => sectionToggle.setAttribute('aria-expanded', sectionToggle.getAttribute('aria-expanded') !== 'true');
+    document.addEventListener('click', event => { if (!sectionToggle.contains(event.target)) closeSections(); });
+    sectionNav.addEventListener('focusout', event => { if (!sectionNav.contains(event.relatedTarget)) closeSections(); });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && sectionToggle.getAttribute('aria-expanded') === 'true') {
+        closeSections();
+        sectionToggle.focus();
+      }
+    });
+    const navLinks = [...sectionNav.querySelectorAll('nav a')];
+    const sections = navLinks.map(link => document.querySelector(link.hash));
+    function trackSection() {
+      const end = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+      const index = end ? sections.length - 1 : Math.max(0, sections.findLastIndex(section =>
+        section.getBoundingClientRect().top <= sectionNav.offsetHeight + 24));
+      navLinks.forEach((link, i) => {
+        if (index === i) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    }
+    function refreshBrief() {
+      presentBrief();
+      showAgenda();
+      const planned = plannedEntries();
+      const decisionCount = document.querySelectorAll('#choices > article').length;
+      const totalEntries = timelineEntries().length;
+      document.querySelector('#upcoming .total').textContent = planned.length;
+      document.querySelector('#decisions .total').textContent = decisionCount;
+      document.querySelector('#stat-decisions').textContent = decisionCount + (decisionCount === 1 ? ' decision' : ' decisions');
+      document.querySelector('#stat-upcoming').textContent = planned.length + (planned.length === 1 ? ' activity' : ' activities');
+      document.querySelector('.range').hidden = !timelineEntries().some(item => item.dataset.date);
+      document.querySelector('#stat-entries').textContent = totalEntries + (totalEntries === 1 ? ' entry' : ' entries');
+      renderOpening();
+      trackSection();
+    }
+    window.addEventListener('scroll', trackSection, {passive: true});
+    window.addEventListener('resize', trackSection);
+    if ('ResizeObserver' in window) new ResizeObserver(trackSection).observe(document.querySelector('main'));
+
+    function jumpToSearch() {
+      document.querySelector('#timeline').scrollIntoView({block: 'start'});
+      requestAnimationFrame(() => search.focus({preventScroll: true}));
+    }
+    document.querySelector('.find').addEventListener('click', event => {
+      event.preventDefault();
+      jumpToSearch();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === '/' && !event.ctrlKey && !event.metaKey && !event.altKey
+          && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)
+          && !document.querySelector('dialog[open]')) {
+        event.preventDefault();
+        jumpToSearch();
+      }
+    });
+
+    document.querySelector('#dismiss').addEventListener('click', () => { offlineTools.hidden = true; });
+    const filterToggle = document.querySelector('#filter-toggle');
+    filterToggle.addEventListener('click', () => {
+      filterToggle.setAttribute('aria-expanded', filterToggle.getAttribute('aria-expanded') !== 'true');
+    });
+    const sourceSearch = document.querySelector('#source-search');
+    document.querySelector('#source-filter').hidden = false;
+    function filterSources() {
+      const terms = sourceSearch.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+      let total = 0;
+      for (const row of document.querySelectorAll('#source-index li')) {
+        const text = row.textContent.toLowerCase();
+        row.hidden = !terms.every(term => text.includes(term));
+        if (!row.hidden) total++;
+      }
+      document.querySelector('#source-count').textContent = total
+        ? total + (total === 1 ? ' source' : ' sources') : 'No sources found. Try a different search.';
+    }
+    sourceSearch.addEventListener('input', filterSources);
+    refreshBrief();
+    filterSources();
+
+    let initialDraft;
+    function draft() {
+      return JSON.stringify([...editFields.map(field => field.value), formTiming(editingEntry)]);
+    }
+    function dirty() {
+      return editor.open && editingEntry && initialDraft && initialDraft !== draft();
+    }
+    function mayClose() {
+      return !saving && (!dirty() || window.confirm('Discard your unsaved changes?'));
+    }
+    window.addEventListener('beforeunload', event => {
+      if (dirty() || saving || starring || directoryDirty() || savingDirectory) {
+        event.preventDefault();
+        event.returnValue = true;
+      }
+    });
+
+    function sameFields(left, right) {
+      return editFields.every(field => left[field.name] === right[field.name]);
+    }
+
+    function calendarDay(value) {
+      const day = new Date(value + 'T00:00:00Z');
+      if (!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$$/.test(value) || value.startsWith('0000')
+          || !Number.isFinite(day.getTime()) || day.toISOString().slice(0, 10) !== value) {
+        throw new Error('Enter a valid date in YYYY-MM-DD format.');
+      }
+      return day;
+    }
+
+    function dayLabel(value) {
+      const day = calendarDay(value);
+      return day.getUTCDate() + ' ' + day.toLocaleString('en-US', {month: 'short', timeZone: 'UTC'}) + ' ' + day.getUTCFullYear();
+    }
+
+    function quarterStart(value) {
+      const quarter = /^([0-9]{4})-Q([1-4])$$/.exec(value);
+      if (!quarter) return '';
+      return quarter[1] + '-' + String(Number(quarter[2]) * 3 - 2).padStart(2, '0') + '-01';
+    }
+
+    function referenceTiming(value) {
+      const lower = value.toLowerCase();
+      if (lower === 'soon') return ['0||', 'Soon'];
+      if (lower === 'later') return ['2||', 'Later'];
+      const startOfQuarter = quarterStart(value);
+      if (startOfQuarter) {
+        const quarter = calendarDay(startOfQuarter);
+        const label = value.slice(-2) + ' ' + quarter.getUTCFullYear();
+        quarter.setUTCMonth(quarter.getUTCMonth() + 3, 0);
+        return ['1|' + startOfQuarter + '|' + quarter.toISOString().slice(0, 10), label];
+      }
+      if (/^[0-9]{4}-[0-9]{2}$$/.test(value)) {
+        const month = calendarDay(value + '-01');
+        const label = month.toLocaleString('en-US', {month: 'long', timeZone: 'UTC'}) + ' ' + month.getUTCFullYear();
+        month.setUTCMonth(month.getUTCMonth() + 1, 0);
+        const end = month.toISOString().slice(0, 10);
+        return ['1|' + end + '|' + end, label];
+      }
+      const [start, end, extra] = value.split('/');
+      const startLabel = dayLabel(start);
+      if (end === undefined) return ['1|' + start + '|', startLabel];
+      const endLabel = dayLabel(end);
+      if (extra !== undefined || end < start) throw new Error('The end date must be on or after the start date.');
+      const label = start.slice(0, 7) === end.slice(0, 7) ? Number(start.slice(-2)) + '–' + endLabel : startLabel + ' – ' + endLabel;
+      return ['1|' + start + '|' + end, label];
+    }
+
+    function parseSource(raw, context) {
+      const clean = raw.replace(/\r\n?/g, '\n');
+      const start = clean.indexOf(historyHeader);
+      const markdown = start < 0 ? clean : clean.slice(0, start);
+      const history = [];
+      if (start >= 0) {
+        const tail = clean.slice(start + historyHeader.length);
+        const blocks = /### Superseded ([^\n]+)\n\n(`{3,})markdown\n([\s\S]*?)\n\2\n(?:\n|(?![\s\S]))/y;
+        let offset = 0;
+        while (offset < tail.length) {
+          const block = blocks.exec(tail);
+          if (!block) throw new Error('The source has an invalid Version history section.');
+          history.push({saved_at: block[1], markdown: block[3]});
+          offset = blocks.lastIndex;
+        }
+        if (!history.length) throw new Error('The source has an empty Version history section.');
+      }
+      const normalized = markdown.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
+      const brief = context.folder !== 'entries';
+      const sections = brief ? normalized.match(/^---\n([\s\S]+?)\n---\n\s*# ([^\n]+)\n([\s\S]+)$$/)
+        : normalized.match(/^---\n([\s\S]+?)\n---\n\s*# ([^\n]+)\n([\s\S]+?)\n## Evidence\n([\s\S]*?)\n### Sources\n([\s\S]+)$$/);
+      if (!sections) throw new Error('The source Markdown has an invalid entry structure.');
+      const [, header, title, summary, evidence = '', sources = ''] = sections;
+      const metadata = Object.fromEntries(header.split('\n').map(line => {
+        const separator = line.indexOf(':');
+        return [line.slice(0, separator), line.slice(separator + 1).trim()];
+      }));
+      return {raw, markdown, metadata, title: title.trim(), summary: summary.trim(), evidence: evidence.trim(), sources, history,
+        folder: context.folder, overview: context.overview, saved_at: metadata.human_edited, date: metadata.date || '',
+        when: metadata.when || '', kind: metadata.kind || '', workstream: workstreamId(metadata.workstream || ''), recorded: metadata.recorded || '',
+        short_title: metadata.short_title || '', starred: metadata.starred || ''};
+    }
+
+    function makeVersion(source, change, stamp) {
+      const timing = change.timing || {};
+      if (timing.starred && !['true', 'false'].includes(timing.starred)) throw new Error('Invalid star status.');
+      if (timing.short_title && (timing.short_title.split(/\s+/).length > 4 || /[\r\n]/.test(timing.short_title))) {
+        throw new Error('Use up to four words for the short title.');
+      }
+      if (sameFields(source, change) && Object.entries(timing).every(([name, value]) => source[name] === value)) return source;
+      if (source.overview && timing.date) calendarDay(timing.date);
+      const reference = timing.date || timing.when;
+      if (reference) {
+        const [sort] = referenceTiming(reference);
+        if (timing.date && !sort.startsWith('1|')) throw new Error('Use Soon or Later only for upcoming activities.');
+        if (timing.recorded) {
+          calendarDay(timing.recorded);
+          const firstDay = /^[0-9]{4}-[0-9]{2}$$/.test(reference) ? reference + '-01' : sort.split('|')[1];
+          if (firstDay && timing.recorded < firstDay) {
+            throw new Error('The recorded date must be on or after the start of the reference period.');
+          }
+        }
+      }
+      const metadata = {...source.metadata, ...timing, human_edited: stamp};
+      if (source.overview && !metadata.date) throw new Error('Enter an as-of date.');
+      if (source.folder === 'entries' && (Boolean(metadata.date) === Boolean(metadata.when)
+          || (metadata.when && !['Plan', 'Proposal'].includes(metadata.kind)))) {
+        throw new Error('Choose a placement and date. Upcoming items use Plan or Proposal.');
+      }
+      const header = Object.entries(metadata).filter(([, value]) => value).map(([field, value]) => field + ': ' + value).join('\n');
+      let markdown = '---\n' + header + '\n---\n\n# ' + change.title + '\n\n' + change.summary + '\n';
+      if (source.folder === 'entries') {
+        markdown += '\n## Evidence\n\n' + change.evidence + '\n\n### Sources\n\n' + source.sources.trimEnd() + '\n';
+      }
+      const versionHistory = [...source.history, {saved_at: stamp, markdown: source.markdown}];
+      const blocks = versionHistory.map(version => {
+        const longest = Math.max(2, ...(version.markdown.match(/`+/g) || []).map(run => run.length));
+        const fence = '`'.repeat(longest + 1);
+        return '### Superseded ' + version.saved_at + '\n\n' + fence + 'markdown\n' + version.markdown + '\n' + fence + '\n';
+      });
+      const candidate = parseSource(markdown + historyHeader + blocks.join('\n'), source);
+      if (!sameFields(candidate, change) || source.sources.trim() !== candidate.sources.trim()) {
+        throw new Error('Keep the Evidence and Sources section headings outside the editable text.');
+      }
+      return candidate;
+    }
+
+    async function readText(handle) {
+      const bytes = await (await handle.getFile()).arrayBuffer();
+      return new TextDecoder('utf-8', {ignoreBOM: true, fatal:true}).decode(bytes);
+    }
+
+    async function revisionOf(text) {
+      const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+      return Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, '0')).join('');
+    }
+
+    async function writeText(handle, before, after) {
+      const writer = await handle.createWritable({mode: 'exclusive'});
+      try {
+        if (await readText(handle) !== before) throw new Error('The file changed while saving. Reopen the entry and check the latest text.');
+        await writer.write(after);
+        if (await readText(handle) !== before) throw new Error('The file changed while saving. Reopen the entry and check the latest text.');
+        await writer.close();
+        if (await readText(handle) !== after) throw new Error('Could not verify the saved file. Refresh before retrying.');
+      } catch (error) {
+        await writer.abort().catch(() => {});
+        throw error;
+      }
+    }
+
+    function formattedText(text, depth = 0) {
+      const fragment = document.createDocumentFragment();
+      const markers = /(\*\*|==)(\S(?:[^\n]*?\S)?)\1/g;
+      let end = 0;
+      for (const match of depth < 8 ? text.matchAll(markers) : []) {
+        fragment.append(text.slice(end, match.index));
+        const element = document.createElement(match[1] === '**' ? 'strong' : 'mark');
+        element.append(formattedText(match[2], depth + 1));
+        fragment.append(element);
+        end = match.index + match[0].length;
+      }
+      fragment.append(text.slice(end));
+      return fragment;
+    }
+
+    function renderParagraphs(container, text) {
+      container.replaceChildren();
+      for (const block of text.split(/\n\s*\n/).filter(Boolean)) {
+        const lines = block.split('\n');
+        const quote = lines.every(line => line.startsWith('> '));
+        const paragraph = document.createElement('p');
+        paragraph.append(formattedText(lines.map(line => quote ? line.slice(2) : line).join(' ')));
+        if (quote) {
+          const blockquote = document.createElement('blockquote');
+          blockquote.append(paragraph);
+          container.append(blockquote);
+        } else {
+          container.append(paragraph);
+        }
+      }
+    }
+
+    function paintEntry(key, data, page = document, batch = false) {
+      const entry = page.getElementById(key);
+      if (!entry?.matches('.log-item')) throw new Error('The rendered log is missing this entry. Rebuild the log from the workspace.');
+      entry.querySelector('.entry-title').replaceChildren(formattedText(data.title));
+      if (entry.matches('.event')) entry.querySelector('.short-title').textContent = data.short_title || '';
+      if (entry.matches('.event')) {
+        setStar(entry.querySelector('.star-toggle'), data.starred === 'true');
+        renderParagraphs(entry.querySelector('.journal-copy'), data.summary);
+        renderParagraphs(entry.querySelector('.evidence-copy'), data.evidence);
+        const eventDate = entry.querySelector('.event-date');
+        entry.dataset.kind = data.kind;
+        const kindLabel = entry.querySelector('.kind');
+        kindLabel.className = 'kind ' + data.kind.toLowerCase();
+        kindLabel.textContent = data.kind;
+        entry.dataset.workstream = data.workstream;
+        const context = entry.querySelector('.event-context');
+        const streamLabel = context.querySelector('.event-workstream');
+        const catalog = catalogOf(page);
+        streamLabel.textContent = catalog.items.find(item => item.uid === data.workstream)?.name || data.workstream;
+        context.replaceChildren(streamLabel, data.recorded && data.recorded !== data.date ? ' · Recorded ' + dayLabel(data.recorded) : '');
+        const [calendarOrder, label] = referenceTiming(data.when || data.date);
+        if (data.when) {
+          entry.dataset.sort = calendarOrder;
+          entry.dataset.when = data.when;
+          delete entry.dataset.date;
+          eventDate.textContent = label;
+          entry.hidden = false;
+          page.querySelector('#events').append(entry);
+        } else {
+          entry.dataset.date = data.date;
+          delete entry.dataset.sort;
+          delete entry.dataset.when;
+          if (/^[0-9]{4}-[0-9]{2}-[0-9]{2}$$/.test(data.date)) {
+            const time = page.createElement('time');
+            time.dateTime = data.date;
+            time.textContent = label;
+            eventDate.replaceChildren(time);
+          } else {
+            eventDate.textContent = label;
+          }
+          page.querySelector('#events').append(entry);
+        }
+        if (!batch) {
+        sortTimeline(page);
+        showAgenda(page);
+        const dates = timelineEntries(page).filter(event => event.dataset.date)
+          .map(event => referenceTiming(event.dataset.date))
+          .filter(([sort]) => sort.startsWith('1|'))
+          .sort(([a], [b]) => a.localeCompare(b));
+        page.querySelector('.range').textContent = dates.length ? dates[0][1] + (dates[0][1] === dates.at(-1)[1] ? '' : ' to ' + dates.at(-1)[1]) + ' · Local time' : 'Local time';
+        if (page === document && listDensity === 'hybrid') setListEntryDensity(entry, hybridWindow());
+        }
+      } else {
+        renderParagraphs(entry.querySelector('.brief-copy'), data.summary);
+        if (data.overview) page.querySelector('.status-date').textContent = 'As of ' + dayLabel(data.date);
+      }
+      const badge = entry.querySelector('.human-edited');
+      badge.hidden = !data.saved_at;
+      badge.textContent = editedBadge;
+      badge.title = data.saved_at || '';
+      const versionPanel = entry.querySelector('.entry-versions');
+      versionPanel.hidden = !data.history.length;
+      const blocks = data.history.map((version, index) => {
+        const detail = page.createElement('details');
+        detail.className = 'version';
+        const label = page.createElement('summary');
+        const timing = page.createElement('time');
+        timing.dateTime = version.saved_at;
+        timing.textContent = version.saved_at;
+        label.append((index + 1) + ' · Superseded ', timing);
+        const contents = page.createElement('pre');
+        contents.textContent = version.markdown;
+        detail.append(label, contents);
+        return detail;
+      }).reverse();
+      versionPanel.querySelector('.version-list').replaceChildren(...blocks);
+      if (!batch) for (const link of page.querySelectorAll('a[href="#' + key + '"], a[href="#' + key + '--evidence"]')) {
+        if (!link.closest('.digest')) link.replaceChildren(formattedText(data.title));
+      }
+    }
+
+    async function readWorkspaceEntry(key) {
+      if (!workspace) throw new Error('Connect your log folder to edit this copy.');
+      return offlineEntries[key];
+    }
+
+    async function saveDirectEntry(key, original, body) {
+      for (const field of editFields) body[field.name] = body[field.name].trim();
+      if (!body.title || !body.summary || /\n/.test(body.title)) {
+        throw new Error('Enter a one-line headline and a journal entry.');
+      }
+      if (/^(## Evidence|### Sources)\s*$$/m.test(body.summary + '\n' + body.evidence)) {
+        throw new Error('Enter the text without the Evidence and Sources section headings.');
+      }
+      const updated = makeVersion(original, body, new Date().toISOString());
+      if (updated === original) return;
+      await folderApp.commit(original.folder, key + '.md', original.raw, updated.raw);
+    }
+
+    function postEntry(key, body, revision) {
+      return entryRequest(key, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json', 'X-Log-Editor': editorToken},
+        body: JSON.stringify({...body, revision})
+      });
+    }
+
+    async function toggleStar(key, button) {
+      if (demoDate) return;
+      if (starring || saving || editor.open) return;
+      const desired = button.getAttribute('aria-pressed') !== 'true';
+      if (!editorToken && !workspace) { if (reader.open) reader.close(); return folderApp.connect(); }
+      const inReader = button === readerStar;
+      const status = inReader ? readerStatus : offlineStatus;
+      if (!inReader) offlineTools.hidden = false;
+      starring = true;
+      button.setAttribute('aria-busy', 'true');
+      status.textContent = 'Saving…';
+      try {
+        const original = editorToken ? await entryRequest(key) : await readWorkspaceEntry(key);
+        const {title, summary, evidence, revision} = original;
+        const body = {title, summary, evidence, timing: {starred: String(desired)}};
+        if (editorToken) {
+          const result = await postEntry(key, body, revision);
+          const updated = await entryRequest(key);
+          paintEntry(key, updated);
+          refreshBrief();
+          updateView();
+          status.textContent = result.warning || (desired ? 'Entry starred.' : 'Star removed.');
+        } else {
+          await saveDirectEntry(key, original, body);
+          if (inReader) status.textContent = offlineStatus.textContent;
+        }
+        if (!inReader || reader.dataset.entry === key) setStar(button, desired);
+      } catch (error) {
+        status.textContent = editorToken ? error.message : folderApp.explain(error);
+      } finally {
+        starring = false;
+        button.removeAttribute('aria-busy');
+      }
+    }
+
+    function updateView() {
+      const terms = search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+      let shown = 0;
+      for (const element of timelineEntries()) {
+        const text = [element.dataset.date, element.dataset.when, element.dataset.kind,
+          ...Array.from(element.querySelectorAll('.event-date,.event-context,.short-title,.entry-title,.journal-copy,.evidence-copy,.sources'),
+            node => node.textContent)].join(' ').toLowerCase();
+        const matches = terms.every(term => text.includes(term))
+          && (!workstream.value || workstream.value === element.dataset.workstream)
+          && (!kind.value || kind.value === element.dataset.kind);
+        element.hidden = !matches;
+        let match = '';
+        if (matches) {
+          shown++;
+          const headline = [element.dataset.date, element.dataset.when, element.dataset.kind,
+            ...Array.from(element.querySelectorAll('.event-date,.event-context,.short-title,.entry-title'), node => node.textContent)].join(' ').toLowerCase();
+          if (!terms.every(term => headline.includes(term))) {
+            const journal = headline + ' ' + element.querySelector('.journal-copy').textContent.toLowerCase();
+            match = terms.every(term => journal.includes(term)) ? 'Journal' : 'Evidence';
+          }
+        }
+        let hint = element.querySelector('.match');
+        if (!hint) {
+          hint = document.createElement('span');
+          hint.className = 'match';
+          element.querySelector('.journal').before(hint);
+        }
+        element.dataset.match = match;
+        hint.textContent = match ? 'Match in ' + match.toLowerCase() : '';
+      }
+      const activeFilters = [terms.length > 0, workstream.value, kind.value, !across && order.value !== 'newest'].filter(Boolean).length;
+      const selectFilters = [workstream.value, kind.value, !across && order.value !== 'newest'].filter(Boolean).length;
+      filterToggle.textContent = selectFilters ? 'Filters (' + selectFilters + ')' : 'Filters';
+      clearFiltersBtn.disabled = activeFilters === 0;
+      empty.hidden = shown !== 0;
+      empty.textContent = timelineEntries().length ? 'No matching entries. Try a different search or clear the filters.' : 'Your timeline starts with your first journal entry or plan.';
+      const total = timelineEntries().length;
+      count.textContent = (shown === total ? '' : shown + ' of ') + total + (total === 1 ? ' entry' : ' entries');
+      count.classList.toggle('sr', shown === total && !terms.length && !selectFilters);
+      if (across) drawRail();
+      else renderListPeriods();
+    }
+
+    function sortTimeline(page = document) {
+      const items = page.querySelector('#events');
+      for (const el of items.querySelectorAll('.list-period')) el.remove();
+      for (const entry of timelineEntries(page)) delete entry.dataset.periodCollapsed;
+      const direction = page === document && order.value === 'oldest' ? 1 : -1;
+      const today = localDay();
+      let marker = items.querySelector('.today-line');
+      if (!marker) {
+        marker = page.createElement('div');
+        marker.className = 'today-line';
+      }
+      delete marker.dataset.periodCollapsed;
+      marker.textContent = 'Today · ' + dayLabel(today) + ' · Local time';
+      const dated = [[today, marker]];
+      const soon = [];
+      const later = [];
+      for (const entry of timelineEntries(page)) {
+        const key = dateGroup(entry);
+        if (key === '~1') soon.push([key, entry]);
+        else if (key === '~2') later.push([key, entry]);
+        else dated.push([key, entry]);
+      }
+      dated.sort(([a, left], [b, right]) => {
+        if (a === b) {
+          if (left === marker) return -1;
+          if (right === marker) return 1;
+          return left.id.localeCompare(right.id);
+        }
+        return compareDateGroups(a, b, direction);
+      });
+      const byId = ([, left], [, right]) => left.id.localeCompare(right.id);
+      soon.sort(byId);
+      later.sort(byId);
+      const todayIndex = dated.findIndex(([, entry]) => entry === marker);
+      dated.splice(todayIndex, 0, ...soon);
+      const firstFuture = dated.findIndex(([key]) => !key.startsWith('~') && compareDateGroups(key, today) > 0);
+      dated.splice(firstFuture < 0 ? todayIndex : Math.min(firstFuture, todayIndex), 0, ...later);
+      items.append(...dated.map(([, entry]) => entry));
+      if (page === document) renderListPeriods();
+    }
+
+    function syncReadingView() {
+      const density = across ? horizontalDensity : listDensity;
+      rail.dataset.density = horizontalDensity;
+      rail.querySelectorAll('.callout').forEach(setCalloutDensity);
+      for (const button of readingView.querySelectorAll('button')) {
+        button.setAttribute('aria-pressed', String(button.dataset.density === density));
+      }
+    }
+
+    function setListEntryDensity(entry, window) {
+      const expanded = listDensity === 'full' || (listDensity === 'hybrid' && hybridPriority(entry, window));
+      entry.querySelector('.journal').open = expanded;
+      if (!expanded) entry.querySelector('.evidence').open = false;
+    }
+
+    function setReadingView(density) {
+      if (across) {
+        if (horizontalDensity === density) return;
+        const slotWidth = axis[0]?.getBoundingClientRect().width;
+        const visibleColumn = slotWidth ? Math.round(rail.scrollLeft / slotWidth) : 0;
+        horizontalDensity = density;
+        syncReadingView();
+        moveTo(visibleColumn);
+        updateRange();
+        return;
+      } else {
+        if (listDensity === density) return;
+        listDensity = density;
+        const window = hybridWindow();
+        for (const entry of timelineEntries()) setListEntryDensity(entry, window);
+      }
+      syncReadingView();
+    }
+
+    function openLinkedEntry() {
+      const target = document.getElementById(location.hash.slice(1));
+      const entry = target?.closest('.log-item');
+      if (!entry) return;
+      if (entry.parentElement === timeline) setLayout(false);
+      if (entry.hidden) {
+        search.value = workstream.value = kind.value = '';
+        updateView();
+      }
+      if (entry.dataset.periodCollapsed === 'true') {
+        const key = railBucket(entry.dataset.when || entry.dataset.date, timelineZoom);
+        listPeriodOverrides.set(timelineZoom + '|' + key, false);
+        renderListPeriods();
+      }
+      const journal = entry.querySelector('.journal');
+      if (journal) journal.open = true;
+      const panel = entry.querySelector('.stream,.decision-body,#brief-more') || entry.closest('.stream');
+      if (panel) panel.open = true;
+      if (target.matches('.evidence')) target.open = true;
+      target.focus({preventScroll: true});
+      target.scrollIntoView({block: 'start'});
+    }
+
+    async function entryRequest(key, options) {
+      const response = await fetch('/api/entries/' + encodeURIComponent(key), options);
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'The editor request failed.');
+      return data;
+    }
+
+    function showPreviousVersion() {
+      versionContent.textContent = editingEntry?.history[Number(versions.value)]?.markdown || '';
+    }
+
+    function showReferenceControls() {
+      const event = editingEntry?.folder === 'entries';
+      const format = referenceFormat.value;
+      const fields = {
+        date: ['day', 'range'], end: ['range'], month: ['month'],
+        year: ['quarter'], quarter: ['quarter'], horizon: ['subjective']
+      };
+      document.querySelector('#reference-fields').hidden = !event;
+      document.querySelector('#reference-date-label').textContent = format === 'range' ? 'Start date' : 'Date';
+      for (const [name, formats] of Object.entries(fields)) {
+        const visible = event && formats.includes(format);
+        document.querySelector('#reference-' + name).hidden = !visible;
+        const control = editForm.elements.namedItem('reference_' + name);
+        control.disabled = !visible;
+        control.required = visible;
+      }
+    }
+
+    function loadReference(value) {
+      const controls = editForm.elements;
+      const [start, end] = value.split('/');
+      const quarter = quarterStart(value);
+      if (['soon', 'later'].includes(value.toLowerCase())) {
+        referenceFormat.value = 'subjective';
+        controls.reference_horizon.value = value.toLowerCase() === 'soon' ? 'Soon' : 'Later';
+      } else if (quarter) {
+        referenceFormat.value = 'quarter';
+        controls.reference_year.value = value.slice(0, 4);
+        controls.reference_quarter.value = value.slice(-2);
+      } else if (/^[0-9]{4}-[0-9]{2}$$/.test(value)) {
+        referenceFormat.value = 'month';
+        controls.reference_month.value = value;
+      } else {
+        referenceFormat.value = end ? 'range' : 'day';
+        controls.reference_date.value = start;
+        controls.reference_end.value = end || '';
+      }
+      if (value && referenceFormat.value !== 'subjective') {
+        const anchor = quarter || start;
+        controls.reference_year.value = anchor.slice(0, 4);
+        controls.reference_month.value = anchor.slice(0, 7);
+        if (!quarter) controls.reference_quarter.value = 'Q' + Math.ceil(Number(anchor.slice(5, 7)) / 3);
+      }
+      showReferenceControls();
+    }
+
+    function referenceValue() {
+      const controls = editForm.elements;
+      switch (referenceFormat.value) {
+        case 'range': return controls.reference_date.value + '/' + controls.reference_end.value;
+        case 'month': return controls.reference_month.value;
+        case 'quarter': return controls.reference_year.value.trim() + '-' + controls.reference_quarter.value;
+        case 'subjective': return controls.reference_horizon.value;
+        default: return controls.reference_date.value;
+      }
+    }
+
+    function showTimingControls() {
+      const event = editingEntry?.folder === 'entries';
+      const overview = Boolean(editingEntry?.overview);
+      const planned = event && placement.value === 'when';
+      referenceFormat.querySelector('[value=subjective]').disabled = !planned;
+      if (!planned && referenceFormat.value === 'subjective') referenceFormat.value = 'day';
+      document.querySelector('#short-title-field').hidden = !event;
+      const panel = document.querySelector('#timing-panel');
+      panel.hidden = !event;
+      document.querySelector('#placement-field').hidden = !event;
+      document.querySelector('#recorded-field').hidden = !event || planned;
+      document.querySelector('#kind-field').hidden = !event;
+      document.querySelector('#entry-workstream-field').hidden = !event;
+      entryWorkstream.required = event;
+      document.querySelector('#star-field').hidden = !event;
+      document.querySelector('#as-of-field').hidden = !overview;
+      document.querySelector('#summary-label').textContent = 'Notes';
+      document.querySelector('#evidence-field').hidden = !event;
+      timingValue.required = overview;
+      for (const option of entryKind.options) option.disabled = planned && !['Plan', 'Proposal'].includes(option.value);
+      if (planned && !['Plan', 'Proposal'].includes(entryKind.value)) entryKind.value = 'Plan';
+      showReferenceControls();
+    }
+
+    function formTiming(entry) {
+      if (entry.overview) return {date: timingValue.value};
+      if (entry.folder !== 'entries') return {};
+      const value = referenceValue();
+      const planned = placement.value === 'when';
+      return {date: planned ? '' : value, when: planned ? value : '',
+        recorded: planned ? '' : recordedDate.value, kind: entryKind.value,
+        workstream: entryWorkstream.value,
+        short_title: editForm.elements.short_title.value.trim(),
+        starred: editForm.elements.starred.checked ? 'true' : (entry.starred ? 'false' : '')};
+    }
+
+    async function openEditor(key) {
+      if (demoDate) return;
+      if (editor.open || starring) return;
+      if (!editorToken && !workspace) return folderApp.connect();
+      const requestNumber = ++openingEntry;
+      editingEntry = undefined;
+      initialDraft = undefined;
+      editForm.reset();
+      saveButton.disabled = true;
+      editStatus.textContent = 'Opening entry…';
+      historyPanel.hidden = true;
+      historyPanel.open = false;
+      showTimingControls();
+      editFields.forEach(field => { field.disabled = true; });
+      editor.showModal();
+      try {
+        const data = editorToken ? await entryRequest(key) : await readWorkspaceEntry(key);
+        if (!editor.open || requestNumber !== openingEntry) return;
+        editingEntry = {key, ...data, history: data.history.slice().reverse()};
+        placement.value = data.when ? 'when' : 'date';
+        entryKind.value = data.kind || 'Plan';
+        entryWorkstream.value = data.workstream || '';
+        recordedDate.value = data.recorded || '';
+        editForm.elements.short_title.value = data.short_title || '';
+        editForm.elements.starred.checked = data.starred === 'true';
+        showTimingControls();
+        if (data.overview) timingValue.value = data.date;
+        else if (data.folder === 'entries') loadReference(data.when || data.date);
+        for (const field of editFields) {
+          field.value = data[field.name];
+          field.disabled = false;
+        }
+        versions.replaceChildren(...editingEntry.history.map((version, index) => {
+          const label = version.saved_at ? new Intl.DateTimeFormat(undefined, {
+            dateStyle: 'medium', timeStyle: 'short'
+          }).format(new Date(version.saved_at)) : 'Published version';
+          return new Option('Version ' + (editingEntry.history.length - index) + ' · ' + label, index);
+        }));
+        historyPanel.hidden = !editingEntry.history.length;
+        showPreviousVersion();
+        saveButton.disabled = false;
+        editStatus.textContent = '';
+        initialDraft = draft();
+        editFields[0].setSelectionRange(0, 0);
+        document.querySelector('#edit-heading').focus({preventScroll: true});
+        editor.querySelector('.editor-body').scrollTop = 0;
+      } catch (error) {
+        if (editor.open && requestNumber === openingEntry) editStatus.textContent = error.message;
+      }
+    }
+
+    function formatSelection(marker) {
+      const field = activeField;
+      if (!editingEntry || saving) return;
+      const start = field.selectionStart;
+      const end = field.selectionEnd;
+      if (start === end) {
+        editStatus.textContent = 'Select some text first.';
+        field.focus();
+        return;
+      }
+      const selection = field.value.slice(start, end);
+      const wrapped = selection.split('\n').map(line => {
+        const content = line.trim();
+        if (!content) return line;
+        const replacement = content.startsWith(marker) && content.endsWith(marker) && content.length > marker.length * 2
+          ? content.slice(marker.length, -marker.length)
+          : marker + content + marker;
+        return line.replace(content, () => replacement);
+      }).join('\n');
+      if (!selection.includes('\n') && field.value.slice(start - marker.length, start) === marker
+          && field.value.slice(end, end + marker.length) === marker) {
+        field.setRangeText(selection, start - marker.length, end + marker.length, 'select');
+      } else {
+        field.setRangeText(wrapped, start, end, 'select');
+      }
+      editStatus.textContent = '';
+      field.focus();
+    }
+
+    {
+      editFields[0].addEventListener('input', () => {
+        editFields[0].setCustomValidity(editFields[0].value.includes('\n') ? 'Keep the headline on one line.' : '');
+      });
+      editForm.addEventListener('reset', () => editFields[0].setCustomValidity(''));
+      placement.addEventListener('change', showTimingControls);
+      referenceFormat.addEventListener('change', showReferenceControls);
+      for (const field of editFields) field.addEventListener('focus', () => { activeField = field; });
+      for (const button of editForm.querySelectorAll('[data-format]')) {
+        button.addEventListener('mousedown', event => event.preventDefault());
+        button.addEventListener('click', () => formatSelection(button.dataset.format));
+      }
+      versions.addEventListener('change', showPreviousVersion);
+      editForm.addEventListener('invalid', event => {
+        if (event.target.closest('#timing-panel')) document.querySelector('#timing-panel').open = true;
+      }, true);
+      const closeEditorHandler = () => { if (mayClose()) editor.close(); };
+      document.querySelector('#close-editor').addEventListener('click', closeEditorHandler);
+      document.querySelector('#close-editor-top').addEventListener('click', closeEditorHandler);
+      editor.addEventListener('close', () => {
+        if (!across || chart.hidden || !editingEntry) return;
+        const selected = rail.querySelector('[data-key="' + editingEntry.key + '"]');
+        const fallback = rail.querySelector('button[tabindex="0"]');
+        (selected || fallback)?.focus();
+        updateRange();
+      });
+      editor.addEventListener('cancel', event => { if (!mayClose()) event.preventDefault(); });
+      editForm.addEventListener('submit', async event => {
+        event.preventDefault();
+        if (!editingEntry || saveButton.disabled) return;
+        const {key, revision} = editingEntry;
+        saving = true;
+        saveButton.disabled = true;
+        editFields.forEach(field => { field.readOnly = true; });
+        editStatus.textContent = 'Saving…';
+        try {
+          const body = {...Object.fromEntries(editFields.map(field => [field.name, field.value])), timing: formTiming(editingEntry)};
+          if (!editorToken) {
+            await saveDirectEntry(key, editingEntry, body);
+            editor.close();
+            return;
+          }
+          const result = await postEntry(key, body, revision);
+          initialDraft = draft();
+          if (result.warning) {
+            editStatus.textContent = result.warning;
+            return;
+          }
+          editor.close();
+          if (result.saved) {
+            saving = false;
+            history.replaceState(null, '', '#' + key);
+            location.reload();
+          }
+        } catch (error) {
+
+          const message = editorToken ? error.message : folderApp.explain(error);
+          editStatus.textContent = message + ' Your draft is still open.';
+          saveButton.disabled = false;
+        } finally {
+          saving = false;
+          editFields.forEach(field => { field.readOnly = false; });
+        }
+      });
+      document.addEventListener('click', event => {
+        const star = event.target.closest('.event .star-toggle');
+        if (star) {
+          toggleStar(star.closest('.event').id, star);
+          return;
+        }
+        const link = event.target.closest('.edit-entry');
+        if (!link || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        openEditor(link.closest('.log-item').id);
+      });
+      if (editorToken && location.hash.startsWith('#edit:')) {
+        const key = location.hash.slice(6);
+        const entry = document.getElementById(key);
+        if (entry?.matches('.log-item')) {
+          history.replaceState(null, '', '#' + key);
+          openLinkedEntry();
+          openEditor(key);
+        }
+      }
+    }
+
+    form.hidden = count.hidden = false;
+    document.querySelector('#reading-view').hidden = false;
+    readingView.addEventListener('click', event => {
+      const button = event.target.closest('button');
+      if (button) setReadingView(button.dataset.density);
+    });
+    syncReadingView();
+    form.addEventListener('submit', event => event.preventDefault());
+    form.addEventListener('input', () => { lastScroll = null; updateView(); });
+    order.addEventListener('change', () => sortTimeline());
+    form.addEventListener('reset', () => setTimeout(() => { lastScroll = null; sortTimeline(); updateView(); }, 0));
+    window.addEventListener('hashchange', route);
+    document.addEventListener('click', event => {
+      const filterBtn = event.target.closest('[data-filter-workstream]');
+      if (filterBtn) {
+        search.value = '';
+        kind.value = '';
+        workstream.value = filterBtn.dataset.filterWorkstream;
+        lastScroll = null;
+        updateView();
+        document.querySelector('#timeline')?.scrollIntoView({block: 'start'});
+        return;
+      }
+      const link = event.target.closest('a[href^="#"]');
+      if (link && link.hash === location.hash) route();
+    });
+    $browser
+    sortTimeline();
+    updateView();
+    if (!document.body.classList.contains('landing')) route();
+  </script>
+</body>
+</html>

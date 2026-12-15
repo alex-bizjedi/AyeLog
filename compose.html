@@ -1,0 +1,111 @@
+<dialog id="compose" aria-labelledby="create-heading">
+  <div class="dialog-head"><h2 id="create-heading">New entry</h2><button class="dialog-close" aria-label="Close" >×</button></div>
+  <form><div class="editor-body">
+    <label>Type<select name="mode">
+      <option value="entry">Journal entry</option><option value="plan">Upcoming activity</option>
+      <option value="choice">Decision ahead</option><option value="overview">Current position</option>
+    </select></label>
+    <div id="new-meta" class="field-pair">
+      <label>Workstream<select name="stream" required></select></label>
+      <label>Category<select name="category"></select></label>
+      <label><span id="time-caption">Date</span><input name="timing" required></label>
+    </div>
+    <label>Headline<input name="headline" required></label>
+    <label>Notes<textarea name="body" placeholder="What changed? What matters now?" required></textarea></label>
+    <label id="new-source">Source<input name="source" required></label>
+    </div>
+    <div class="editor-actions save-actions">
+      <p role="status"></p>
+      <button type="button" class="cancel-draft">Cancel</button>
+      <button class="save-entry" type="submit">Save to log</button>
+    </div>
+  </form>
+</dialog>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const box = document.getElementById('compose'), form = box.querySelector('form'), fields = form.elements;
+  const token = document.body.dataset.editorToken;
+  let items;
+  const today = new Intl.DateTimeFormat('sv-SE').format(new Date());
+  let key, initial;
+  const draft = () => JSON.stringify([...new FormData(form)]);
+  const dirty = () => box.open && draft() !== initial;
+  const discard = () => !form.querySelector('[type=submit]').disabled && (!dirty() || confirm('Discard this unsaved draft?'));
+  box.querySelector('.cancel-draft').onclick = box.querySelector('.dialog-close').onclick = () => { if (discard()) box.close(); };
+  box.oncancel = event => { if (!discard()) event.preventDefault(); };
+  window.addEventListener('beforeunload', event => {
+    if (dirty()) { event.preventDefault(); event.returnValue = ''; }
+  });
+  const modes = Array.from(fields.mode.options);
+  const blurb = document.querySelector('#top .hero-eyebrow');
+  function sync() {
+    items = catalogOf().items;
+    document.body.classList.toggle('first-run', !items.length);
+    blurb.textContent = items.length ? 'Private journal · All workstreams' : 'Welcome aboard';
+    if (!box.open) {
+      fields.stream.replaceChildren(...items.map(item => new Option(item.name,item.uid)));
+      fields.mode.replaceChildren(...modes.filter(option =>
+        (items.length || !['entry','plan'].includes(option.value)) &&
+        (option.value !== 'overview' || !document.getElementById('position-summary'))));
+    }
+  }
+  document.addEventListener('ayelog-loaded',sync);
+  box.addEventListener('close',sync);
+  sync();
+  function update() {
+    const mode = fields.mode.value, plan = mode === 'plan', brief = mode === 'choice' || mode === 'overview';
+    document.getElementById('create-heading').textContent = 'New entry';
+    document.getElementById('new-meta').hidden = document.getElementById('new-source').hidden = brief;
+    fields.stream.disabled = fields.timing.disabled = fields.source.disabled = brief;
+    fields.category.replaceChildren(...(plan ? ['Plan','Proposal'] : ['Finding','Delivery','Decision','Proposal','Plan']).map(v => new Option(v,v)));
+    document.getElementById('time-caption').textContent = plan ? 'When (YYYY-MM-DD, YYYY-MM, YYYY-Q1, Soon or Later)' : 'Date (YYYY-MM-DD, YYYY-MM or YYYY-Q1)';
+    fields.timing.value = plan ? 'Soon' : today;
+    if (mode === 'overview' && !fields.headline.value) fields.headline.value = 'Summary';
+    else if (mode !== 'overview' && fields.headline.value === 'Summary') fields.headline.value = '';
+  }
+  fields.mode.onchange = update;
+  document.addEventListener('click', event => {
+    const trigger = event.target.closest('[data-new]');
+    if (!trigger) return;
+    const mode = trigger.dataset.new;
+    if (!token && !workspace) return folderApp.connect();
+    if (!items.length && ['entry','plan'].includes(mode)) {
+      document.getElementById('manage-workstreams').click();
+      return;
+    }
+    form.reset();
+    key = crypto.randomUUID().replaceAll('-','').slice(0,24);
+    fields.mode.value = mode;
+    fields.source.value = 'Personal journal · ' + today;
+    box.querySelector('[role=status]').textContent = '';
+    update();
+    initial = draft();
+    box.showModal();
+    box.querySelector('.editor-body').scrollTop = 0;
+  });
+  form.onsubmit = async ev => {
+    ev.preventDefault();
+    const save = form.querySelector('[type=submit]');
+    save.disabled = true;
+    try {
+      if (!token) {
+        const id = await folderApp.create({...Object.fromEntries(new FormData(form)),key});
+        box.close();
+        save.disabled=false;
+        history.replaceState(null,'','#'+id);
+        openLinkedEntry();
+        return;
+      }
+      const result = await fetch('/api/create', {method:'POST', headers:{'Content-Type':'application/json','X-Log-Editor':token},
+        body: JSON.stringify({...Object.fromEntries(new FormData(form)),key})});
+      const data = await result.json();
+      if (!result.ok) throw new Error(data.error);
+      box.close();
+      location.replace(location.pathname + '?saved=' + key + '#' + data.id);
+    } catch (error) {
+      box.querySelector('[role=status]').textContent = token ? error.message : folderApp.explain(error);
+      save.disabled = false;
+    }
+  };
+});
+</script>

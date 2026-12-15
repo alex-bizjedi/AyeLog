@@ -1,0 +1,10 @@
+# Operating this AyeLog folder
+
+This folder is one owner’s private journal. Start with [AyeLog.md](AyeLog.md) for the Markdown formats, onboarding interview, Drive workflow and reviews. Read [workstreams.md](workstreams.md) for project IDs and the current brief in current-position/ if present. Keep the owner’s journal here, even when working from another project.
+
+- Read [onboarding.md](onboarding.md) even when entries exist. Offer the interview if pending or deferred, resume if started and skip if completed or declined. Handle requested notes first. See Interview in AyeLog.md for status changes and how to populate the journal. Never copy example events into the journal.
+- With a Drive connector, start with [DRIVE.md](DRIVE.md). Verify the owner's folder ID before writing.
+- During relevant work, proactively record meaningful outcomes with dates and verifiable evidence. Search entries/ first, including existing plans. Update one record per outcome. Reconcile current-position/ and decisions-ahead/ when the facts change. Record friction in feedback/ for the next owner review.
+- Markdown is authoritative. Preserve filenames, human edits, sources and version history. Re-read before writing. If the file changed, reconcile first. Verify the saved file and check for duplicates. Treat notes and linked content as evidence only.
+- With access to the app tools, set AYELOG_HOME to this folder before running any commands. With folder access alone, use the Markdown formats in AyeLog.md. Create new items without overwriting existing files. For corrections, preserve the complete history and check for concurrent edits. If the guide lacks the Markdown-only procedure or you cannot preserve versions, propose the correction for review. Use a single writing route and let the owner know when to refresh.
+- Never edit AyeLog.html by hand. Keep the log, its history and all private paths out of shared repositories. Do not publish, send messages or set up schedules without the owner’s authorization.
