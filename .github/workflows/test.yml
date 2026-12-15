@@ -1,0 +1,37 @@
+name: Compatibility
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-15-intel, windows-latest]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Test the agent installer and Markdown tools
+        run: python -m unittest -v
+      - name: Install browser test dependencies
+        run: npm install --no-save playwright@1.58.2
+      - name: Test local dashboard and persistence in Chrome
+        run: node test_browser.cjs
+      - name: Verify the release archive
+        run: python package_app.py
